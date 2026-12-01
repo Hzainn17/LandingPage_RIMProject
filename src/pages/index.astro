@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import HeroSection from "../components/HeroSection.astro";
+import AboutBento from "../components/AboutBento.astro";
+import ServicesMatrix from "../components/ServicesMatrix";
+---
+
+<Layout>
+  <Navbar client:load />
+
+  <main id="konten-utama">
+    <HeroSection />
+    <AboutBento />
+    <ServicesMatrix client:visible />
+  </main>
+</Layout>
