@@ -20,9 +20,9 @@ import { LEADERS, STUDIO_PRINCIPLES } from "../data/homeData";
             Kami merancang rumah yang tumbuh bersama penghuninya.
           </h2>
           <p class="mt-6 text-[15px] leading-[25px] text-ink-muted">
-            CV RIM Projects adalah studio arsitektur dan konstruksi di Bandung.
+            RIM Projects adalah studio arsitektur dan konstruksi di Bandung.
             Sejak 2019 kami menangani perencanaan, interior, pengawasan, hingga
-            pembangunan — dengan satu tim yang sama dari gambar pertama sampai
+            pembangunan dengan satu tim yang sama dari gambar pertama sampai
             serah kunci.
           </p>
         </div>
@@ -45,103 +45,99 @@ import { LEADERS, STUDIO_PRINCIPLES } from "../data/homeData";
 
       <!-- Right Two Poster Portrait Cards (B&W Default -> Full Natural Color on Hover) -->
       <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:col-span-7">
-        {
-          LEADERS.map((leader) => (
-            <article class="group cursor-pointer select-none">
-              <div
-                class="relative aspect-[306/388] w-full overflow-hidden rounded-t-[10px]"
-                style="background: linear-gradient(180deg, #EDF3F6 0%, #BBD3DC 28%, #3F6F80 64%, #285261 100%);"
+        {LEADERS.map((leader) => (
+          <article class="group cursor-pointer select-none">
+            <div
+              class="relative aspect-[306/388] w-full overflow-hidden rounded-t-[10px]"
+              style="background: linear-gradient(180deg, #EDF3F6 0%, #BBD3DC 28%, #3F6F80 64%, #285261 100%);"
+            >
+              <!-- Subtle Architectural Diagonal Light Ray -->
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 306 388"
+                preserveAspectRatio="none"
+                class="pointer-events-none absolute inset-0 h-full w-full"
               >
-                <!-- Subtle Architectural Diagonal Light Ray -->
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 306 388"
-                  preserveAspectRatio="none"
-                  class="pointer-events-none absolute inset-0 h-full w-full"
-                >
-                  <polygon
-                    points="160,0 306,0 306,280"
-                    fill="rgba(255,255,255,0.22)"
-                  />
-                </svg>
+                <polygon
+                  points="160,0 306,0 306,280"
+                  fill="rgba(255,255,255,0.22)"
+                />
+              </svg>
 
-                <!-- Top-Left Editorial Poster Metadata -->
-                <div class="relative z-20 pt-4 pl-4.5">
-                  <p class="text-[11px] font-bold tracking-[0.09em] text-ink">
-                    {leader.badge}
-                  </p>
-                  <div class="mt-1 space-y-0.5 text-[11.5px] leading-[15px] text-[#4A5250]">
-                    {leader.tags.map((tag) => (
-                      <p>{tag}</p>
-                    ))}
-                  </div>
+              <!-- Top-Left Editorial Poster Metadata -->
+              <div class="relative z-20 pt-4 pl-4.5">
+                <p class="text-[11px] font-bold tracking-[0.09em] text-ink">
+                  {leader.badge}
+                </p>
+                <div class="mt-1 space-y-0.5 text-[11.5px] leading-[15px] text-[#4A5250]">
+                  {leader.tags.map((tag) => (
+                    <p>{tag}</p>
+                  ))}
                 </div>
-
-                <!-- Enlarged Transparent Cutout Portrait: B&W Default -> Color on Hover -->
-                <img
-                  src={leader.cutoutSrc}
-                  alt={leader.alt}
-                  width={leader.width}
-                  height={leader.height}
-                  loading="lazy"
-                  decoding="async"
-                  class:list={[
-                    "pointer-events-none absolute z-10 w-auto max-w-none -translate-x-1/2 object-contain object-bottom grayscale contrast-[1.12] brightness-[1.02] transition-all duration-500 ease-out group-hover:scale-[1.035] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100",
-                    leader.portraitPositionClass,
-                  ]}
-                />
-
-                <!-- Subtle Hero-Blue Waist Mist Above Slanted Cut -->
-                <div
-                  aria-hidden="true"
-                  class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[86px] transition-opacity duration-500 group-hover:opacity-75"
-                  style="background: linear-gradient(180deg, rgba(40,82,97,0) 0%, rgba(40,82,97,0.78) 78%, rgba(40,82,97,0.95) 100%);"
-                />
-
-                <!-- Sharp White Slanted Base Cut (Matching Poster Reference) -->
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 306 24"
-                  preserveAspectRatio="none"
-                  class="pointer-events-none absolute inset-x-0 -bottom-px z-30 h-[22px] w-full"
-                >
-                  <polygon points="0,20 306,0 306,24 0,24" fill="#FFFFFF" />
-                </svg>
               </div>
 
-              <!-- Bold Condensed/Editorial Name & Role Below Slant -->
-              <div class="pt-2.5">
-                <h3 class="text-[18px] font-bold tracking-[-0.015em] text-ink transition-colors duration-300 group-hover:text-hero-deep">
-                  {leader.name}
-                </h3>
-                <p class="mt-0.5 text-[12.5px] text-ink-muted">{leader.role}</p>
-              </div>
-            </article>
-          ))
-        }
+              <!-- Enlarged Transparent Cutout Portrait: B&W Default -> Color on Hover -->
+              <img
+                src={leader.cutoutSrc}
+                alt={leader.alt}
+                width={leader.width}
+                height={leader.height}
+                loading="lazy"
+                decoding="async"
+                class:list={[
+                  "pointer-events-none absolute z-10 w-auto max-w-none -translate-x-1/2 object-contain object-bottom grayscale contrast-[1.12] brightness-[1.02] transition-all duration-500 ease-out group-hover:scale-[1.035] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100",
+                  leader.portraitPositionClass,
+                ]}
+              />
+
+              <!-- Subtle Hero-Blue Waist Mist Above Slanted Cut -->
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[86px] transition-opacity duration-500 group-hover:opacity-75"
+                style="background: linear-gradient(180deg, rgba(40,82,97,0) 0%, rgba(40,82,97,0.78) 78%, rgba(40,82,97,0.95) 100%);"
+              />
+
+              <!-- Sharp White Slanted Base Cut (Matching Poster Reference) -->
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 306 24"
+                preserveAspectRatio="none"
+                class="pointer-events-none absolute inset-x-0 -bottom-px z-30 h-[22px] w-full"
+              >
+                <polygon points="0,20 306,0 306,24 0,24" fill="#FFFFFF" />
+              </svg>
+            </div>
+
+            <!-- Bold Condensed/Editorial Name & Role Below Slant -->
+            <div class="pt-2.5">
+              <h3 class="text-[18px] font-bold tracking-[-0.015em] text-ink transition-colors duration-300 group-hover:text-hero-deep">
+                {leader.name}
+              </h3>
+              <p class="mt-0.5 text-[12.5px] text-ink-muted">{leader.role}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
 
     <!-- Bottom Swiss Hairline Divider + 3 Studio Principles -->
     <div class="mt-11 border-t border-hairline pt-8 lg:mt-12">
       <div class="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-0">
-        {
-          STUDIO_PRINCIPLES.map((item, idx) => (
-            <div
-              class:list={[
-                idx > 0 && "md:border-l md:border-hairline md:pl-9",
-                idx < 2 && "md:pr-9",
-              ]}
-            >
-              <h3 class="text-[17px] font-medium tracking-[-0.012em] text-ink">
-                {item.title}
-              </h3>
-              <p class="mt-2 text-[14px] leading-[22px] text-ink-muted">
-                {item.description}
-              </p>
-            </div>
-          ))
-        }
+        {STUDIO_PRINCIPLES.map((item, idx) => (
+          <div
+            class:list={[
+              idx > 0 && "md:border-l md:border-hairline md:pl-9",
+              idx < 2 && "md:pr-9",
+            ]}
+          >
+            <h3 class="text-[17px] font-medium tracking-[-0.012em] text-ink">
+              {item.title}
+            </h3>
+            <p class="mt-2 text-[14px] leading-[22px] text-ink-muted">
+              {item.description}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   </div>

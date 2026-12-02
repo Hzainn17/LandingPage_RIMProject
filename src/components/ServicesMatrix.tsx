@@ -68,7 +68,7 @@ export default function ServicesMatrix() {
                     className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out ${
                       isCurrent
                         ? "z-10 scale-100 opacity-100"
-                        : "z-0 scale-[1.04] opacity-0"
+                        : "pointer-events-none z-0 scale-[1.04] opacity-0"
                     }`}
                   />
                 );
