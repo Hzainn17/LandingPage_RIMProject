@@ -1,0 +1,292 @@
+---
+import fs from "node:fs";
+import path from "node:path";
+import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
+import Layout from "../../layouts/Layout.astro";
+import Navbar from "../../components/Navbar";
+import ProjectPhotoGrid from "../../components/ProjectPhotoGrid";
+import ConsultationCta from "../../components/ConsultationCta.astro";
+import Footer from "../../components/Footer.astro";
+import { COMPANY_INFO, buildWhatsAppUrl } from "../../data/homeData";
+import {
+  PORTFOLIO_ITEMS,
+  type EnrichedPortfolioItem,
+  type ProjectGalleryPhoto,
+} from "../../data/portfolioData";
+
+export function getStaticPaths() {
+  return PORTFOLIO_ITEMS.map((project, index) => ({
+    params: { slug: project.id },
+    props: {
+      project,
+      prevProject:
+        PORTFOLIO_ITEMS[
+          (index - 1 + PORTFOLIO_ITEMS.length) % PORTFOLIO_ITEMS.length
+        ],
+      nextProject: PORTFOLIO_ITEMS[(index + 1) % PORTFOLIO_ITEMS.length],
+    },
+  }));
+}
+
+interface Props {
+  project: EnrichedPortfolioItem;
+  prevProject: EnrichedPortfolioItem;
+  nextProject: EnrichedPortfolioItem;
+}
+
+const { project, prevProject, nextProject } = Astro.props;
+
+const withFileVersion = (publicPath: string): string => {
+  try {
+    const cleanRel = decodeURIComponent(publicPath).replace(/^\//, "");
+    const abs = path.resolve(process.cwd(), "public", cleanRel);
+    const stat = fs.statSync(abs);
+    return `${publicPath}?v=${Math.round(stat.mtimeMs)}`;
+  } catch {
+    return publicPath;
+  }
+};
+
+// Automatically read any additional images dropped into public/<assetDirectory>
+const directoryPhotos: ProjectGalleryPhoto[] = [];
+if (project.assetDirectory) {
+  const dirPath = path.resolve(process.cwd(), "public", project.assetDirectory);
+  if (fs.existsSync(dirPath)) {
+    const orderLookup = new Map(
+      (project.photoOrder ?? []).map((name, idx) => [name.toLowerCase(), idx])
+    );
+
+    const files = fs
+      .readdirSync(dirPath)
+      .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
+      .sort((a, b) => {
+        const aOrder = orderLookup.get(a.toLowerCase());
+        const bOrder = orderLookup.get(b.toLowerCase());
+        if (aOrder !== undefined && bOrder !== undefined) return aOrder - bOrder;
+        if (aOrder !== undefined) return -1;
+        if (bOrder !== undefined) return 1;
+
+        const aIsCover = /^cover\./i.test(a);
+        const bIsCover = /^cover\./i.test(b);
+        if (aIsCover && !bIsCover) return -1;
+        if (!aIsCover && bIsCover) return 1;
+        return a.localeCompare(b, undefined, { numeric: true });
+      });
+
+    const encodedDir = project.assetDirectory
+      .split("/")
+      .map((seg) => encodeURIComponent(seg))
+      .join("/");
+
+    for (const file of files) {
+      const publicSrc = `/${encodedDir}/${encodeURIComponent(file)}`;
+      if (publicSrc === project.image) continue;
+      const customCaption =
+        project.photoCaptions?.[file] ??
+        file
+          .replace(/\.[^.]+$/, "")
+          .replace(/[-_]+/g, " ")
+          .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+      directoryPhotos.push({
+        src: withFileVersion(publicSrc),
+        alt: `${project.title} — ${customCaption}`,
+        caption: customCaption,
+      });
+    }
+  }
+}
+
+const initialCoverPhoto: ProjectGalleryPhoto[] =
+  project.skipCoverInGallery && directoryPhotos.length > 0
+    ? []
+    : [
+        {
+          src: withFileVersion(project.image),
+          alt: project.alt,
+          caption: `${project.title} · ${project.stageLabel}`,
+        },
+      ];
+
+const galleryPhotos: ProjectGalleryPhoto[] = [
+  ...initialCoverPhoto,
+  ...directoryPhotos,
+  ...project.extraPhotos.map((p) => ({ ...p, src: withFileVersion(p.src) })),
+].filter(
+  (photo, index, self) =>
+    index ===
+    self.findIndex(
+      (other) => other.src.split("?")[0] === photo.src.split("?")[0]
+    )
+);
+
+const projectWaHref = buildWhatsAppUrl(
+  `Halo ${COMPANY_INFO.name}, saya tertarik dengan portofolio "${project.title}" (${project.location}, ${project.area}) dan ingin berkonsultasi untuk proyek saya.`
+);
+---
+
+<Layout
+  title={`${project.title} — Portofolio ${COMPANY_INFO.name}`}
+  description={project.description}
+  canonicalPath={`/portofolio/${project.id}`}
+>
+  <Navbar client:load activeHref="/portofolio" surface="light" />
+
+  <main id="konten-utama" class="bg-surface">
+    <!-- Clean Light Monograph Project Header (Studio Editorial Spec Layout) -->
+    <section class="pt-28 pb-10 sm:pt-32 sm:pb-12 lg:pt-36">
+      <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <a
+          href="/portofolio"
+          class="group inline-flex min-h-[40px] items-center gap-2 text-[13px] font-medium text-ink-muted transition-colors hover:text-ink"
+        >
+          <ArrowLeft
+            aria-hidden="true"
+            className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-1"
+          />
+          <span>Kembali ke seluruh portofolio</span>
+        </a>
+
+        <div class="mt-7 border-b border-hairline pb-9">
+          <p class="text-[11px] font-medium tracking-[0.16em] text-ink-subtle uppercase">
+            Project
+          </p>
+          <h1 class="mt-2.5 text-3xl leading-[1.12] font-light tracking-[-0.032em] text-ink sm:text-5xl lg:text-[54px]">
+            {project.title}
+          </h1>
+
+          {/* 3-Col x 2-Row Clean Architectural Metadata Matrix */}
+          <dl class="mt-9 grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <dt class="text-[11px] font-medium tracking-[0.12em] text-ink-subtle uppercase">
+                Location
+              </dt>
+              <dd class="mt-1.5 text-[15px] text-ink">{project.location}</dd>
+            </div>
+
+            <div>
+              <dt class="text-[11px] font-medium tracking-[0.12em] text-ink-subtle uppercase">
+                Years
+              </dt>
+              <dd class="mt-1.5 text-[15px] text-ink tabular-nums">
+                {project.year}
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-[11px] font-medium tracking-[0.12em] text-ink-subtle uppercase">
+                Team
+              </dt>
+              <dd class="mt-1.5 text-[15px] text-ink">{project.teamLabel}</dd>
+            </div>
+
+            <div>
+              <dt class="text-[11px] font-medium tracking-[0.12em] text-ink-subtle uppercase">
+                Luas &amp; Tahap
+              </dt>
+              <dd class="mt-1.5 text-[15px] text-ink tabular-nums">
+                {project.area} · {project.stageLabel}
+              </dd>
+            </div>
+
+            <div class="sm:col-span-2 lg:col-span-2">
+              <dt class="text-[11px] font-medium tracking-[0.12em] text-ink-subtle uppercase">
+                Category
+              </dt>
+              <dd class="mt-1.5 text-[15px] text-ink">
+                {project.categoryTags}
+              </dd>
+            </div>
+          </dl>
+
+          {/* Concise Narrative + WhatsApp Action */}
+          <div class="mt-8 flex flex-col justify-between gap-6 border-t border-hairline pt-7 lg:flex-row lg:items-end">
+            <div class="max-w-[700px]">
+              <p class="text-[15px] leading-[25px] text-ink-muted">
+                {project.description}
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                {project.highlights.map((tag) => (
+                  <span class="rounded-[6px] bg-chip px-3 py-1.5 text-[12px] text-ink">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <a
+              href={projectWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[46px] shrink-0 items-center justify-center gap-2 rounded-full bg-teal px-6 py-3 text-[13.5px] font-medium text-white transition-colors hover:bg-teal-dark"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />
+              <span>Tanya proyek serupa</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Architectural Multi-Photo Grid Showcase -->
+    <section class="pb-16 sm:pb-20 lg:pb-24">
+      <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <ProjectPhotoGrid
+          client:load
+          photos={galleryPhotos}
+          projectTitle={project.title}
+        />
+
+        <!-- Next / Previous Project Navigation -->
+        <nav
+          aria-label="Navigasi proyek portofolio lainnya"
+          class="mt-14 grid grid-cols-1 gap-4 border-t border-hairline pt-8 sm:grid-cols-2"
+        >
+          <a
+            href={`/portofolio/${prevProject.id}`}
+            class="group flex flex-col rounded-[16px] bg-chip/65 p-5 transition-colors hover:bg-chip"
+          >
+            <span class="inline-flex items-center gap-1.5 text-[11.5px] font-medium tracking-[0.08em] text-ink-subtle uppercase">
+              <ArrowLeft
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5"
+              />
+              <span>Proyek sebelumnya</span>
+            </span>
+            <span class="mt-1.5 text-[18px] font-normal text-ink transition-colors group-hover:text-teal">
+              {prevProject.title}
+            </span>
+            <span class="mt-0.5 text-[12.5px] text-ink-muted">
+              {prevProject.location} · {prevProject.scope}
+            </span>
+          </a>
+
+          <a
+            href={`/portofolio/${nextProject.id}`}
+            class="group flex flex-col items-start rounded-[16px] bg-chip/65 p-5 transition-colors hover:bg-chip sm:items-end sm:text-right"
+          >
+            <span class="inline-flex items-center gap-1.5 text-[11.5px] font-medium tracking-[0.08em] text-ink-subtle uppercase">
+              <span>Proyek berikutnya</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+              />
+            </span>
+            <span class="mt-1.5 text-[18px] font-normal text-ink transition-colors group-hover:text-teal">
+              {nextProject.title}
+            </span>
+            <span class="mt-0.5 text-[12.5px] text-ink-muted">
+              {nextProject.location} · {nextProject.scope}
+            </span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="bg-canvas pt-10">
+      <ConsultationCta />
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

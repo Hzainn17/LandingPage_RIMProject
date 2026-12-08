@@ -1,16 +1,50 @@
 ---
 import "../styles/global.css";
-import { COMPANY_INFO } from "../data/homeData";
+import { COMPANY_INFO, GOOGLE_MAPS_REVIEWS_META } from "../data/homeData";
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
 }
 
+const SITE_ORIGIN = "https://rimprojects89.com";
+const OG_IMAGE_URL = `${SITE_ORIGIN}/project-covers/hero-rumah-01-wide.jpg`;
+
 const {
-  title = `${COMPANY_INFO.name} — Studio Arsitektur, Interior & Konstruksi Bandung`,
-  description = "CV RIM PROJECTS adalah studio arsitektur dan konstruksi berbasis di Bandung sejak 2019 — melayani Desain Perencanaan, Desain Interior, Desain dan Pengawasan, serta Desain dan Bangun.",
+  title = `${COMPANY_INFO.name} - Studio Arsitektur, Interior & Konstruksi Bandung`,
+  description = "RIM PROJECTS adalah studio arsitektur dan konstruksi berbasis di Bandung sejak 2019 - melayani Desain Perencanaan, Desain Interior, Desain dan Pengawasan, serta Desain dan Bangun.",
+  canonicalPath = "/",
 } = Astro.props;
+
+const canonicalUrl = `${SITE_ORIGIN}${canonicalPath === "/" ? "/" : canonicalPath}`;
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": ["ArchitectureFirm", "GeneralContractor"],
+  name: COMPANY_INFO.name,
+  url: `${SITE_ORIGIN}/`,
+  logo: `${SITE_ORIGIN}/rim-projects-logo.png`,
+  image: OG_IMAGE_URL,
+  foundingDate: String(COMPANY_INFO.foundedYear),
+  telephone: "+62-821-1857-0531",
+  email: COMPANY_INFO.email,
+  hasMap: COMPANY_INFO.googleMapsUrl,
+  sameAs: [COMPANY_INFO.instagramUrl, COMPANY_INFO.googleMapsUrl],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${COMPANY_INFO.addressLine1} ${COMPANY_INFO.addressLine2}`,
+    addressLocality: "Cibiru, Bandung",
+    addressRegion: "Jawa Barat",
+    postalCode: "40624",
+    addressCountry: "ID",
+  },
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: GOOGLE_MAPS_REVIEWS_META.rating,
+    reviewCount: String(GOOGLE_MAPS_REVIEWS_META.totalCount),
+  },
+};
 ---
 
 <!doctype html>
@@ -20,11 +54,25 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/project-covers/hero-rumah-01-wide.jpg" />
-    <link rel="icon" type="image/png" href="/rim-favicon.png" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={COMPANY_INFO.name} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content={OG_IMAGE_URL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={OG_IMAGE_URL} />
+    <link rel="icon" type="image/png" href="/rim-favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/rim-favicon.png?v=2" />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(structuredData)}
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -59,7 +107,7 @@ const {
               }
             });
           },
-          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+          { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
         );
         items.forEach((el) => observer.observe(el));
       })();

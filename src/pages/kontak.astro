@@ -1,0 +1,388 @@
+---
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+} from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import ConsultationForm from "../components/ConsultationForm";
+import Footer from "../components/Footer.astro";
+import { COMPANY_INFO, buildWhatsAppUrl } from "../data/homeData";
+
+const quickWaHref = buildWhatsAppUrl(
+  "Halo CV RIM PROJECTS, saya ingin berkonsultasi mengenai rencana desain / pembangunan proyek saya."
+);
+
+const faqs = [
+  {
+    question: "Apakah konsultasi awal dikenakan biaya?",
+    answer:
+      "Tidak. Konsultasi awal gratis melalui WhatsApp maupun pertemuan studio yang dijadwalkan terlebih dahulu agar kami bisa memahami kebutuhan ruang, fungsi, dan rencana paket Anda.",
+  },
+  {
+    question: "Berapa minimum luas untuk Jasa Desain Perencanaan dan Interior?",
+    answer:
+      "Minimum order untuk Jasa Desain Rumah & Bangunan (Perencanaan) adalah 80 m², sedangkan untuk Interior Design Package minimum order-nya 30 m².",
+  },
+  {
+    question: "Bagaimana ketentuan Discount 50% biaya desain?",
+    answer:
+      "Potongan 50% biaya desain berlaku apabila tahap pembangunan atau produksi interior proyek Anda dilanjutkan bersama tim pelaksana RIM PROJECTS.",
+  },
+  {
+    question: "Apakah tersedia layanan survei lokasi proyek?",
+    answer:
+      "Ya, survei lokasi dapat dijadwalkan setelah tahap Initial Consultation. Untuk paket Desain Interior, tarif paket desain belum termasuk biaya survey lokasi.",
+  },
+] as const;
+
+const channels = [
+  {
+    eyebrow: "01 · WhatsApp Resmi",
+    title: COMPANY_INFO.phoneDisplay,
+    subtitle: "Respons cepat konsultasi & pricelist",
+    href: quickWaHref,
+    external: true,
+    icon: "whatsapp",
+  },
+  {
+    eyebrow: "02 · Studio Bandung",
+    title: "Komplek Permata Biru Blok D2",
+    subtitle: "Cinunuk, Cibiru · Bandung 40624",
+    href: COMPANY_INFO.googleMapsUrl,
+    external: true,
+    icon: "map",
+  },
+  {
+    eyebrow: "03 · Email Studio",
+    title: COMPANY_INFO.email,
+    subtitle: "Brief proyek & penawaran dokumen",
+    href: `mailto:${COMPANY_INFO.email}`,
+    external: false,
+    icon: "mail",
+  },
+  {
+    eyebrow: "04 · Instagram",
+    title: COMPANY_INFO.instagramHandle,
+    subtitle: "Portofolio desain & progres proyek",
+    href: COMPANY_INFO.instagramUrl,
+    external: true,
+    icon: "instagram",
+  },
+] as const;
+---
+
+<Layout
+  title={`Kontak & Konsultasi — ${COMPANY_INFO.name} | Studio Arsitek & Kontraktor Bandung`}
+  description="Hubungi CV RIM PROJECTS melalui WhatsApp, email, atau kunjungi studio kami di Bandung untuk konsultasi gratis desain rumah, interior, pengawasan, dan bangun."
+  canonicalPath="/kontak"
+>
+  <Navbar client:load activeHref="/kontak" />
+
+  <main id="konten-utama">
+    <!-- Hero Banner (Studio Lounge Showcase + Mist Fade) -->
+    <section class="relative w-full overflow-hidden bg-hero-deep">
+      <div class="relative pt-32 pb-28 sm:pt-36 sm:pb-32 lg:pt-[144px] lg:pb-[168px]">
+        <img
+          src="/project-covers/studio-konsultasi-bg.jpg"
+          alt="Ruang konsultasi studio arsitektur dan konstruksi CV RIM PROJECTS di Bandung"
+          fetchpriority="high"
+          decoding="async"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_58%]"
+        />
+
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-[#142630]/38 sm:bg-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(20,38,48,0.68) 0%, rgba(20,38,48,0.24) 34%, rgba(228,230,231,0) 80%);"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(90deg, rgba(20,38,48,0.88) 0%, rgba(22,42,52,0.68) 52%, rgba(22,42,52,0.28) 100%);"
+        ></div>
+
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32 lg:h-[136px]"
+          style="background: linear-gradient(180deg, rgba(228,230,231,0) 0%, #E4E6E7 100%);"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div class="flex items-end justify-between gap-8">
+            <h1 class="animate-hero-line-1 max-w-[960px] text-4xl leading-[1.08] font-light tracking-[-0.034em] text-white sm:text-6xl lg:text-[84px] lg:leading-[90px]">
+              Mulai Diskusi
+              <br />
+              Proyek Anda.
+            </h1>
+
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 176 64"
+              class="animate-deco-drift hidden h-[60px] w-[166px] shrink-0 lg:block"
+              fill="none"
+            >
+              <path
+                d="M2 62L36 2M22 62L56 2M42 62L76 2M62 62L96 2M82 62L116 2M102 62L136 2M122 62L156 2M142 62L174 4"
+                stroke="rgba(255,255,255,0.6)"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="animate-hero-meta mt-8 inline-flex items-center gap-3 rounded-full bg-ink/75 py-2.5 pr-5 pl-2.5 text-white backdrop-blur-md ring-1 ring-white/25">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-teal">
+              <MapPin aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span class="text-xs font-normal tracking-tight text-white/95 sm:text-[14px]">
+              Studio {COMPANY_INFO.city} · {COMPANY_INFO.hours}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping Quick Channels Strip -->
+    <section class="relative z-20 -mt-14 px-5 sm:-mt-16 sm:px-8 lg:-mt-[84px] lg:px-10">
+      <div class="mx-auto max-w-[1280px]">
+        <div
+          data-reveal
+          class="rounded-[22px] bg-surface p-2 shadow-[0_24px_56px_rgba(28,30,29,0.10)]"
+        >
+          <div class="grid grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-hairline">
+            {channels.map((item) => (
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+                class="group flex flex-col justify-between rounded-[14px] p-5 transition-colors hover:bg-chip/75 sm:p-6"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11.5px] font-medium text-teal tabular-nums">
+                    {item.eyebrow}
+                  </span>
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-chip text-teal transition-colors group-hover:bg-[#E7F2F2]">
+                    {item.icon === "whatsapp" && (
+                      <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                    )}
+                    {item.icon === "map" && (
+                      <MapPin aria-hidden="true" className="h-4 w-4" />
+                    )}
+                    {item.icon === "mail" && (
+                      <Mail aria-hidden="true" className="h-4 w-4" />
+                    )}
+                    {item.icon === "instagram" && (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="h-4 w-4"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                    )}
+                  </span>
+                </div>
+
+                <div class="mt-4">
+                  <p class="flex items-center justify-between gap-2 text-[16px] font-medium tracking-[-0.01em] text-ink transition-colors group-hover:text-teal">
+                    <span class="truncate">{item.title}</span>
+                    <ArrowUpRight
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal"
+                    />
+                  </p>
+                  <p class="mt-1 text-[13px] text-ink-muted">{item.subtitle}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Contact Split: Studio Map & Visit Info (Left) + WhatsApp Brief Form (Right) -->
+    <section class="px-5 pt-12 pb-12 sm:px-8 lg:px-10 lg:pt-16 lg:pb-16">
+      <div class="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+        <!-- Left Column (5 cols) -->
+        <div class="space-y-6 lg:col-span-5">
+          <div
+            data-reveal
+            class="rounded-[24px] bg-surface p-7 shadow-[0_18px_48px_rgba(28,30,29,0.05)] sm:p-8"
+          >
+            <p class="text-[13px] font-medium text-teal">Kunjungan studio</p>
+            <h2 class="mt-2 text-2xl leading-[1.2] font-light tracking-[-0.025em] text-ink sm:text-[30px]">
+              Studio Arsitektur &amp; Kontraktor Bandung.
+            </h2>
+
+            <div class="mt-6 space-y-4 border-t border-hairline pt-6 text-[14.5px] leading-[23px] text-ink-muted">
+              <div class="flex items-start gap-3">
+                <MapPin
+                  aria-hidden="true"
+                  className="mt-1 h-4 w-4 shrink-0 text-teal"
+                />
+                <p>
+                  <strong class="block font-medium text-ink">
+                    Alamat Studio CV {COMPANY_INFO.name}
+                  </strong>
+                  {COMPANY_INFO.addressLine1}
+                  <br />
+                  {COMPANY_INFO.addressLine2}
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <Clock
+                  aria-hidden="true"
+                  className="mt-1 h-4 w-4 shrink-0 text-teal"
+                />
+                <div>
+                  <strong class="block font-medium text-ink">
+                    Jam Operasional
+                  </strong>
+                  <p>{COMPANY_INFO.hours}</p>
+                  <p class="mt-1 text-[12.5px] leading-[19px] text-ink-subtle">
+                    Kunjungan langsung di studio maupun survei lokasi disarankan
+                    membuat janji terlebih dahulu via WhatsApp.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Map Embed -->
+            <div class="mt-6 overflow-hidden rounded-[16px] bg-chip ring-1 ring-hairline">
+              <iframe
+                title="Peta lokasi studio CV RIM PROJECTS di Komplek Permata Biru, Cinunuk, Cibiru, Bandung"
+                src="https://maps.google.com/maps?q=Komplek%20Permata%20Biru%20Cinunuk%20Cibiru%20Bandung&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                class="h-[240px] w-full border-0 sm:h-[260px]"
+              ></iframe>
+            </div>
+
+            <div class="mt-4">
+              <a
+                href={COMPANY_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+              >
+                <span>Buka rute lengkap di Google Maps</span>
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-300 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Highlighted Promo Reminder -->
+          <div
+            data-reveal
+            class="rounded-[22px] bg-teal-dark p-7 text-white shadow-[0_18px_40px_rgba(56,89,92,0.16)]"
+          >
+            <span class="inline-flex items-center rounded-full bg-[#DDF2F3] px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-[#1C383B] uppercase">
+              Discount 50%
+            </span>
+            <h3 class="mt-4 text-[21px] leading-snug font-normal text-white">
+              Rencana desain sekaligus bangun bersama tim kami?
+            </h3>
+            <p class="mt-2 text-[13.5px] leading-[21px] text-white/85">
+              Dapatkan potongan setengah harga biaya desain perencanaan maupun
+              desain interior apabila pembangunan dikerjakan oleh tim
+              RIM PROJECTS.
+            </p>
+            <a
+              href="/layanan#desain-perencanaan"
+              class="group mt-5 inline-flex items-center gap-2 border-b border-white/55 pb-1 text-[13.5px] font-medium text-white transition-colors hover:border-[#DDF2F3] hover:text-[#DDF2F3]"
+            >
+              <span>Lihat daftar paket layanan</span>
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Consultation Brief Form (7 cols) -->
+        <div data-reveal class="lg:col-span-7">
+          <ConsultationForm client:load />
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Konsultasi Singkat (Native Mutually Exclusive Accordions) -->
+    <section class="px-5 pt-6 pb-20 sm:px-8 lg:px-10 lg:pb-24">
+      <div
+        data-reveal
+        class="mx-auto max-w-[1280px] rounded-[24px] bg-surface p-7 shadow-[0_18px_48px_rgba(28,30,29,0.05)] sm:p-10 lg:p-12"
+      >
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="text-[13px] font-medium text-teal">Informasi awal</p>
+            <h2 class="mt-2 text-2xl leading-[1.2] font-light tracking-[-0.025em] text-ink sm:text-[32px]">
+              Pertanyaan umum sebelum konsultasi.
+            </h2>
+            <p class="mt-3 text-[14px] leading-[22px] text-ink-muted">
+              Jawaban ringkas seputar sesi diskusi awal, minimum luas proyek,
+              hingga ketentuan promo desain.
+            </p>
+          </div>
+
+          <div class="divide-y divide-hairline lg:col-span-8">
+            {faqs.map((item, idx) => (
+              <details
+                name="kontak-faq"
+                open={idx === 0}
+                class="faq-item group py-4 first:pt-0 last:pb-0"
+              >
+                <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-1 text-left">
+                  <span class="text-[16px] font-medium text-ink transition-colors group-hover:text-teal">
+                    {item.question}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-chip text-ink-muted transition-transform duration-200 group-open:rotate-180 group-open:bg-[#E7F2F2] group-open:text-teal"
+                  >
+                    <ChevronDown className="h-4 w-4" />
+                  </span>
+                </summary>
+                <p class="mt-2 pr-10 pb-2 text-[14px] leading-[22px] text-ink-muted">
+                  {item.answer}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

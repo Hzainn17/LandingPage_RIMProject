@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brosur Jasa Pembangunan — CV RIM PROJECTS</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    :root {
+      --canvas: #E4E6E7;
+      --surface: #FFFFFF;
+      --chip: #F2F4F5;
+      --ink: #1C1E1D;
+      --ink-muted: #5A605E;
+      --ink-subtle: #7A807E;
+      --teal: #4B7477;
+      --teal-dark: #38595C;
+      --hero-deep: #285261;
+      --hairline: #E3E5E6;
+      --rule: #CED3D5;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #D0D4D6;
+      font-family: "Helvetica Neue", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .pages-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 0;
+    }
+
+    .page {
+      width: 794px;
+      height: 1123px;
+      background: var(--canvas);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* ================= SHARED EDITORIAL TYPOGRAPHY ================= */
+    .eyebrow {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--teal);
+      letter-spacing: 0.01em;
+    }
+
+    .h-editorial {
+      margin: 8px 0 0;
+      font-size: 38px;
+      line-height: 1.15;
+      font-weight: 300;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .lead-copy {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .page-footer-bar {
+      margin-top: auto;
+      padding: 0 36px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--ink-subtle);
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= HALAMAN 1 · COVER / HERO ================= */
+    .p1-hero-stage {
+      position: relative;
+      height: 676px;
+      width: 100%;
+      background: var(--hero-deep);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p1-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+
+    .p1-scrim-v {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(28, 56, 68, 0.78) 0%,
+        rgba(36, 72, 86, 0.50) 26%,
+        rgba(30, 56, 66, 0.36) 58%,
+        rgba(22, 38, 45, 0.45) 82%,
+        rgba(228, 230, 231, 0) 100%
+      );
+    }
+
+    .p1-scrim-center {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 75% 48% at 50% 48%, rgba(20, 40, 48, 0.38) 0%, rgba(20, 40, 48, 0) 100%);
+    }
+
+    .p1-mist {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 168px;
+      background: linear-gradient(180deg, rgba(228, 230, 231, 0) 0%, rgba(228, 230, 231, 0.72) 64%, #E4E6E7 100%);
+    }
+
+    .p1-topbar {
+      position: relative;
+      z-index: 3;
+      padding: 34px 40px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .p1-logo {
+      height: 46px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .p1-nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(10px);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .p1-headline-wrap {
+      position: relative;
+      z-index: 3;
+      padding: 0 40px;
+      margin-top: -12px;
+    }
+
+    .p1-title {
+      margin: 0;
+      font-size: 56px;
+      line-height: 1.08;
+      font-weight: 300;
+      letter-spacing: -0.034em;
+      color: #FFFFFF;
+      text-shadow: 0 6px 24px rgba(28, 30, 29, 0.25);
+    }
+
+    .p1-line-1 {
+      display: block;
+      text-align: center;
+    }
+
+    .p1-line-2 {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+      padding-right: 22px;
+    }
+
+    .p1-line-3 {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 18px;
+      padding-left: 22px;
+    }
+
+    .p1-meta-bar {
+      position: relative;
+      z-index: 3;
+      padding: 0 40px 104px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .p1-meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px 8px 9px;
+      border-radius: 999px;
+      background: rgba(28, 30, 29, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 12px;
+    }
+
+    .p1-star-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+
+    .p1-meta-box {
+      padding: 10px 18px;
+      border-radius: 16px;
+      background: rgba(28, 30, 29, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+      text-align: right;
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    /* Overlapping White Surface Card like AboutBento.astro */
+    .p1-card-wrap {
+      position: relative;
+      z-index: 4;
+      margin: -76px 36px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p1-surface-card {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 36px 40px 32px;
+      box-shadow: 0 24px 56px rgba(28, 30, 29, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .p1-card-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .p1-card-headline {
+      margin: 8px 0 0;
+      font-size: 29px;
+      line-height: 1.22;
+      font-weight: 300;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      max-width: 390px;
+    }
+
+    .p1-card-desc {
+      max-width: 245px;
+      font-size: 13px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .p1-pillars {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .p1-pillar {
+      padding-right: 20px;
+    }
+
+    .p1-pillar:nth-child(2) {
+      padding: 0 20px;
+      border-left: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+    }
+
+    .p1-pillar:nth-child(3) {
+      padding-left: 20px;
+      padding-right: 0;
+    }
+
+    .p1-stat-val {
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: -0.028em;
+      color: var(--teal);
+      margin: 0;
+    }
+
+    .p1-stat-lbl {
+      margin: 6px 0 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .p1-stat-sub {
+      margin: 3px 0 0;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    /* ================= HALAMAN 2 · KEUNTUNGAN BERMITRA ================= */
+    .p-pad {
+      padding: 44px 36px 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .white-sheet {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 42px 42px 38px;
+      box-shadow: 0 18px 48px rgba(28, 30, 29, 0.05);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      margin-bottom: 18px;
+    }
+
+    .split-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .p2-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+
+    .p2-card {
+      background: #F7F8F9;
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p2-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .p2-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--teal);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p2-num {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--ink-subtle);
+    }
+
+    .p2-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.3;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .p2-desc {
+      margin: 8px 0 0;
+      font-size: 12.8px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+    }
+
+    .p2-principle-strip {
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .p2-pr-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .p2-pr-desc {
+      margin: 4px 0 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* ================= HALAMAN 3 · SERVICE & TAHAPAN ================= */
+    .p3-service-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 18px 48px rgba(28, 30, 29, 0.05);
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .p3-photo-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--chip);
+      position: relative;
+      min-height: 280px;
+    }
+
+    .p3-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 66% 30%;
+    }
+
+    .p3-service-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 6px 6px 0;
+    }
+
+    .p3-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .p3-pill-price {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #1C2A2E;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .p3-pill-price strong {
+      color: #9AD0D4;
+      font-weight: 600;
+    }
+
+    .p3-service-title {
+      margin: 16px 0 0;
+      font-size: 27px;
+      line-height: 1.2;
+      font-weight: 400;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+    }
+
+    .p3-service-desc {
+      margin: 12px 0 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .p3-chips {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .p3-chip {
+      border-radius: 7px;
+      background: var(--chip);
+      padding: 7px 12px;
+      font-size: 11.5px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .p3-note {
+      margin: 16px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-subtle);
+    }
+
+    .p3-workflow-sec {
+      margin-top: 34px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p3-steps-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      flex: 1;
+    }
+
+    .p3-step-card {
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p3-step-card--dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 18px 40px rgba(28, 30, 29, 0.12);
+    }
+
+    .p3-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .p3-step-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--teal);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .p3-step-card--dark .p3-step-num {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .p3-step-lbl {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    .p3-step-card--dark .p3-step-lbl {
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .p3-step-title {
+      margin: 20px 0 0;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .p3-step-card--dark .p3-step-title {
+      color: #FFFFFF;
+    }
+
+    .p3-step-desc {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+    }
+
+    .p3-step-card--dark .p3-step-desc {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ================= HALAMAN 4 · PORTOFOLIO TERBANGUN & KONTAK ================= */
+    .p4-gallery {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .p4-featured {
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      box-shadow: 0 14px 36px rgba(28, 30, 29, 0.05);
+      height: 245px;
+    }
+
+    .p4-img-box {
+      position: relative;
+      overflow: hidden;
+      background: var(--chip);
+    }
+
+    .p4-img-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .p4-featured-body {
+      padding: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .p4-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .p4-card {
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(28, 30, 29, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .p4-card-img {
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p4-card-img img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .p4-card-body {
+      padding: 18px 22px 20px;
+    }
+
+    .p4-meta-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--teal);
+      margin: 0;
+    }
+
+    .p4-proj-title {
+      margin: 5px 0 0;
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+    }
+
+    .p4-proj-desc {
+      margin: 7px 0 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    /* Footer Kontak bergaya Footer.astro */
+    .p4-footer-card {
+      margin-top: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 28px 34px;
+      box-shadow: 0 18px 44px rgba(28, 30, 29, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 18px;
+    }
+
+    .p4-brand-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .p4-logo-dark {
+      height: 44px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+      object-position: left;
+    }
+
+    .p4-tagline {
+      margin: 0;
+      font-size: 23px;
+      line-height: 1.25;
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .p4-contact-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      text-align: right;
+    }
+
+    .p4-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--teal);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    .p4-info-lines {
+      font-size: 11.8px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .p4-info-lines strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    @media print {
+      html, body {
+        background: transparent;
+      }
+      .pages-stack {
+        padding: 0;
+        gap: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pages-stack">
+    <!-- ==================== HALAMAN 1 : COVER & RINGKASAN ==================== -->
+    <section class="page" id="page-1">
+      <div class="p1-hero-stage">
+        <img
+          src="./assets/hero-eksterior.jpg"
+          alt="Hunian Modern Kontemporer CV RIM PROJECTS"
+          class="p1-hero-img"
+        />
+        <div class="p1-scrim-v"></div>
+        <div class="p1-scrim-center"></div>
+        <div class="p1-mist"></div>
+
+        <div class="p1-topbar">
+          <img src="./assets/logo-light.png" alt="Logo RIM PROJECTS" class="p1-logo" />
+          <span class="p1-nav-pill">Jasa Pembangunan · Bandung sejak 2019</span>
+        </div>
+
+        <div class="p1-headline-wrap">
+          <h1 class="p1-title">
+            <span class="p1-line-1">Merancang</span>
+            <span class="p1-line-2">
+              <svg width="150" height="42" viewBox="0 0 244 68" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="242" height="66" rx="33" stroke="rgba(255,255,255,0.72)" stroke-width="1.4" />
+                <rect x="11" y="11" width="222" height="46" rx="23" stroke="rgba(255,255,255,0.54)" stroke-width="1.4" />
+                <rect x="21" y="21" width="202" height="26" rx="13" stroke="rgba(255,255,255,0.38)" stroke-width="1.4" />
+              </svg>
+              <span>&amp; membangun</span>
+            </span>
+            <span class="p1-line-3">
+              <span>ruang bernilai.</span>
+              <svg width="136" height="42" viewBox="0 0 194 64" fill="none" aria-hidden="true">
+                <path d="M2 62L36 2M22 62L56 2M42 62L76 2M62 62L96 2M82 62L116 2M102 62L136 2M122 62L156 2M142 62L176 2M160 62L192 4" stroke="rgba(255,255,255,0.72)" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h1>
+        </div>
+
+        <div class="p1-meta-bar">
+          <div class="p1-meta-pill">
+            <span class="p1-star-dot">★</span>
+            <span>80+ proyek hunian &amp; komersial · Bandung sejak 2019</span>
+          </div>
+          <div class="p1-meta-box">
+            RIM PROJECTS — Desain &amp; Bangun,
+            <br />
+            Satu tim dari konsep hingga serah kunci.
+          </div>
+        </div>
+      </div>
+
+      <div class="p1-card-wrap">
+        <div class="p1-surface-card">
+          <div class="p1-card-top">
+            <div>
+              <p class="eyebrow">Jasa pembangunan terintegrasi</p>
+              <h2 class="p1-card-headline">
+                Kami membangun rumah yang tumbuh bersama penghuninya.
+              </h2>
+            </div>
+            <p class="p1-card-desc">
+              Dari perancangan arsitektur 3D, RAB detail yang terbuka, konstruksi fisik, hingga serah kunci dengan satu tanggung jawab tim yang sama.
+            </p>
+          </div>
+
+          <div class="p1-pillars">
+            <div class="p1-pillar">
+              <p class="p1-stat-val">Rp 4,3 Jt/m²</p>
+              <p class="p1-stat-lbl">Start From Pembangunan</p>
+              <p class="p1-stat-sub">Pilihan kelas Standard, Premium &amp; Luxury menyesuaikan lahan.</p>
+            </div>
+            <div class="p1-pillar">
+              <p class="p1-stat-val">5.0 ★</p>
+              <p class="p1-stat-lbl">Rating Google Maps</p>
+              <p class="p1-stat-sub">98% klien merekomendasikan akurasi DED &amp; biaya kami.</p>
+            </div>
+            <div class="p1-pillar">
+              <p class="p1-stat-val">90 Hari</p>
+              <p class="p1-stat-lbl">Garansi Pemeliharaan</p>
+              <p class="p1-stat-sub">Jaminan mutu konstruksi &amp; finishing pasca serah terima.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer-bar">
+        <span>CV RIM PROJECTS · Arsitektur &amp; Kontraktor Bandung</span>
+        <span>01 / 04</span>
+      </footer>
+    </section>
+
+    <!-- ==================== HALAMAN 2 : KEUNTUNGAN BERMITRA ==================== -->
+    <section class="page" id="page-2">
+      <div class="p-pad">
+        <div class="white-sheet">
+          <div class="split-head">
+            <div>
+              <p class="eyebrow">Keuntungan bermitra</p>
+              <h2 class="h-editorial">
+                Mengapa membangun
+                <br />
+                bersama kami?
+              </h2>
+            </div>
+            <p class="lead-copy" style="max-width: 260px;">
+              Proses yang tenang tanpa kejutan biaya maupun beda hasil antara gambar dan pelaksanaan di lapangan.
+            </p>
+          </div>
+
+          <div class="p2-grid">
+            <article class="p2-card">
+              <div>
+                <div class="p2-card-top">
+                  <span class="p2-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  </span>
+                  <span class="p2-num">01</span>
+                </div>
+                <h3 class="p2-title">RAB Rinci &amp; Transparan</h3>
+                <p class="p2-desc">Rencana anggaran biaya dirinci per item pekerjaan sebelum bangun dimulai. Terbuka sepenuhnya tanpa biaya tersembunyi di tengah jalan.</p>
+              </div>
+            </article>
+
+            <article class="p2-card">
+              <div>
+                <div class="p2-card-top">
+                  <span class="p2-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="p2-num">02</span>
+                </div>
+                <h3 class="p2-title">Satu Tim dari 3D ke Kunci</h3>
+                <p class="p2-desc">Arsitek yang merancang ikut mengawasi langsung pelaksana sipil hingga selesai, memastikan hasil fisik akurat sesuai render 3D.</p>
+              </div>
+            </article>
+
+            <article class="p2-card">
+              <div>
+                <div class="p2-card-top">
+                  <span class="p2-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </span>
+                  <span class="p2-num">03</span>
+                </div>
+                <h3 class="p2-title">Laporan Progres Berkala</h3>
+                <p class="p2-desc">Dokumentasi foto perkembangan lapangan dan laporan realisasi anggaran disampaikan secara berkala agar progres selalu terkendali.</p>
+              </div>
+            </article>
+
+            <article class="p2-card">
+              <div>
+                <div class="p2-card-top">
+                  <span class="p2-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </span>
+                  <span class="p2-num">04</span>
+                </div>
+                <h3 class="p2-title">Dokumen DED &amp; Siap PBG</h3>
+                <p class="p2-desc">Gambar kerja arsitektur, perhitungan struktur sipil, dan utilitas MEP tersusun presisi sekaligus siap untuk pengurusan izin PBG resmi.</p>
+              </div>
+            </article>
+
+            <article class="p2-card">
+              <div>
+                <div class="p2-card-top">
+                  <span class="p2-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>
+                  </span>
+                  <span class="p2-num">05</span>
+                </div>
+                <h3 class="p2-title">Desain Kontekstual &amp; Nyaman</h3>
+                <p class="p2-desc">Denah diriset dari kebiasaan keluarga, arah matahari, aliran angin, dan karakter lahan sehingga ruang terasa sejuk serta fungsional.</p>
+              </div>
+            </article>
+
+            <article class="p2-card">
+              <div>
+                <div class="p2-card-top">
+                  <span class="p2-icon">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  </span>
+                  <span class="p2-num">06</span>
+                </div>
+                <h3 class="p2-title">Garansi Pemeliharaan 90 Hari</h3>
+                <p class="p2-desc">Jaminan perbaikan mutu konstruksi ringan serta detail finishing selama 90 hari setelah bangunan resmi diserahterimakan kepada Anda.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="p2-principle-strip">
+            <div>
+              <h4 class="p2-pr-title">Fungsi sebelum bentuk</h4>
+              <p class="p2-pr-desc">Denah disusun dari kebiasaan keluarga Anda, baru kemudian fasadnya.</p>
+            </div>
+            <div>
+              <h4 class="p2-pr-title">Biaya yang terbuka</h4>
+              <p class="p2-pr-desc">RAB dirinci per item pekerjaan, transparan tanpa biaya tersembunyi.</p>
+            </div>
+            <div>
+              <h4 class="p2-pr-title">Satu tanggung jawab</h4>
+              <p class="p2-pr-desc">Arsitek yang merancang ikut mengawasi sampai bangunan diserahkan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer-bar">
+        <span>CV RIM PROJECTS · Keuntungan Bermitra</span>
+        <span>02 / 04</span>
+      </footer>
+    </section>
+
+    <!-- ==================== HALAMAN 3 : SERVICE & TAHAPAN ==================== -->
+    <section class="page" id="page-3">
+      <div class="p-pad">
+        <div>
+          <p class="eyebrow">Lingkup service pembangunan</p>
+          <div class="split-head">
+            <h2 class="h-editorial">
+              Satu pintu pelaksanaan,
+              <br />
+              terima beres.
+            </h2>
+            <p class="lead-copy" style="max-width: 260px;">
+              Seluruh proses dari desain hingga finishing ditangani oleh tim RIM PROJECTS.
+            </p>
+          </div>
+        </div>
+
+        <article class="p3-service-card">
+          <div class="p3-photo-wrap">
+            <img
+              src="./assets/service-pengawasan.jpg"
+              alt="Supervisi konstruksi tim CV RIM PROJECTS di lapangan"
+              class="p3-photo"
+            />
+          </div>
+
+          <div class="p3-service-body">
+            <div>
+              <div class="p3-badge-row">
+                <span class="eyebrow" style="font-size: 11px;">01 / Desain &amp; Bangun</span>
+                <span class="p3-pill-price">Start From <strong>Rp 4,3 Juta / m²</strong></span>
+              </div>
+
+              <h3 class="p3-service-title">Desain dan Bangun</h3>
+              <p class="p3-service-desc">
+                Solusi terintegrasi penuh dari survei tapak, perancangan 3D &amp; gambar kerja DED, perhitungan RAB rinci, pelaksanaan struktur sipil, utilitas MEP, hingga finishing interior siap huni beserta serah kunci.
+              </p>
+
+              <div class="p3-chips">
+                <span class="p3-chip">Survei &amp; Perencanaan DED</span>
+                <span class="p3-chip">Struktur Sipil &amp; MEP</span>
+                <span class="p3-chip">Finishing &amp; Interior Kustom</span>
+                <span class="p3-chip">Supervisi &amp; Garansi 90 Hari</span>
+              </div>
+            </div>
+
+            <p class="p3-note">
+              *Tersedia pilihan kelas Standard, Premium &amp; Luxury. Rincian spesifikasi material &amp; RAB menyesuaikan kondisi lahan.
+            </p>
+          </div>
+        </article>
+
+        <div class="p3-workflow-sec">
+          <div class="split-head">
+            <div>
+              <p class="eyebrow">Alur &amp; tahapan kerja</p>
+              <h2 class="h-editorial" style="font-size: 32px;">
+                Empat langkah menuju rumah impian.
+              </h2>
+            </div>
+            <p class="lead-copy" style="max-width: 240px;">
+              Proses terjadwal — Anda selalu tahu progres desain, biaya &amp; pembangunan.
+            </p>
+          </div>
+
+          <div class="p3-steps-grid">
+            <article class="p3-step-card">
+              <div class="p3-step-top">
+                <span class="p3-step-num">01</span>
+                <span class="p3-step-lbl">Tahap 01</span>
+              </div>
+              <div>
+                <h3 class="p3-step-title">Konsultasi &amp; Survei</h3>
+                <p class="p3-step-desc">Diskusi kebutuhan ruang, gaya desain, dan target anggaran, dilanjutkan pengukuran lahan langsung (site reading).</p>
+              </div>
+            </article>
+
+            <article class="p3-step-card">
+              <div class="p3-step-top">
+                <span class="p3-step-num">02</span>
+                <span class="p3-step-lbl">Tahap 02</span>
+              </div>
+              <div>
+                <h3 class="p3-step-title">Desain 3D &amp; RAB</h3>
+                <p class="p3-step-desc">Penyusunan konsep denah, render 3D realistis, gambar kerja DED/MEP, serta rincian RAB detail sebelum membangun.</p>
+              </div>
+            </article>
+
+            <article class="p3-step-card">
+              <div class="p3-step-top">
+                <span class="p3-step-num">03</span>
+                <span class="p3-step-lbl">Tahap 03</span>
+              </div>
+              <div>
+                <h3 class="p3-step-title">Konstruksi &amp; Pengawasan</h3>
+                <p class="p3-step-desc">Pembangunan oleh tim berpengalaman dengan kontrol mutu material ketat serta laporan progres foto &amp; biaya berkala.</p>
+              </div>
+            </article>
+
+            <article class="p3-step-card p3-step-card--dark">
+              <div class="p3-step-top">
+                <span class="p3-step-num">04</span>
+                <span class="p3-step-lbl">Tahap 04</span>
+              </div>
+              <div>
+                <h3 class="p3-step-title">QC &amp; Serah Kunci</h3>
+                <p class="p3-step-desc">Pemeriksaan menyeluruh struktur, finishing &amp; utilitas — lalu serah terima kunci lengkap dengan garansi pemeliharaan 90 hari.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer-bar">
+        <span>CV RIM PROJECTS · Service &amp; Tahapan Pembangunan</span>
+        <span>03 / 04</span>
+      </footer>
+    </section>
+
+    <!-- ==================== HALAMAN 4 : CONTOH PROYEK TERBANGUN & KONTAK ==================== -->
+    <section class="page" id="page-4">
+      <div class="p-pad">
+        <div class="split-head">
+          <div>
+            <p class="eyebrow">Portofolio terbangun</p>
+            <h2 class="h-editorial">
+              Karya nyata yang
+              <br />
+              sudah dibangun.
+            </h2>
+          </div>
+          <p class="lead-copy" style="max-width: 245px;">
+            Dokumentasi proyek hunian dan interior yang dikerjakan langsung oleh tim RIM PROJECTS.
+          </p>
+        </div>
+
+        <div class="p4-gallery">
+          <!-- Proyek Terbangun Utama -->
+          <article class="p4-featured">
+            <div class="p4-img-box">
+              <img
+                src="./assets/hero-rumah.jpg"
+                alt="R &amp; D House — Hunian Terbangun CV RIM PROJECTS Bandung"
+                style="object-position: center 46%;"
+              />
+            </div>
+            <div class="p4-featured-body">
+              <div>
+                <p class="p4-meta-tag">Kota Bandung · 165 m² · 2025</p>
+                <h3 class="p4-proj-title" style="font-size: 22px; margin-top: 8px;">R &amp; D House — Design &amp; Build</h3>
+                <p class="p4-proj-desc" style="margin-top: 10px; font-size: 12.8px; line-height: 1.62;">
+                  Hunian minimalis berpelana asimetris yang dibangun lengkap satu pintu dari perencanaan DED, konstruksi struktur, hingga serah kunci siap huni.
+                </p>
+              </div>
+              <span class="p3-chip" style="align-self: flex-start;">Desain &amp; Bangun · Terima Beres</span>
+            </div>
+          </article>
+
+          <!-- 2 Proyek Terbangun Lainnya -->
+          <div class="p4-subgrid">
+            <article class="p4-card">
+              <div class="p4-card-img">
+                <img
+                  src="./assets/service-bangun.jpg"
+                  alt="H House — Pembangunan &amp; Renovasi Fasad Minimalis CV RIM PROJECTS"
+                  style="object-position: center 48%;"
+                />
+              </div>
+              <div class="p4-card-body">
+                <p class="p4-meta-tag">Baleendah, Kota Bandung · 145 m² · 2025</p>
+                <h3 class="p4-proj-title">H House — Design &amp; Build</h3>
+                <p class="p4-proj-desc">Pembangunan &amp; renovasi fasad beraksen kisi vertikal hangat, roster beton geometris, pintu lipat, serta area carport terbuka.</p>
+              </div>
+            </article>
+
+            <article class="p4-card">
+              <div class="p4-card-img">
+                <img
+                  src="./assets/service-interior.jpg"
+                  alt="M House — Pengerjaan Interior Ruang Keluarga CV RIM PROJECTS"
+                  style="object-position: center 50%;"
+                />
+              </div>
+              <div class="p4-card-body">
+                <p class="p4-meta-tag">Kota Bandung · 54 m² · 2025</p>
+                <h3 class="p4-proj-title">M House — Interior Design &amp; Build</h3>
+                <p class="p4-proj-desc">Pengerjaan interior ruang keluarga hangat — panel semen ekspos, kisi kayu oak, kabinet melayang custom, hingga pintu geser teras.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Footer CTA bergaya Footer.astro -->
+        <div class="p4-footer-card">
+          <div class="p4-brand-col">
+            <img src="./assets/logo-dark.png" alt="Logo CV RIM PROJECTS" class="p4-logo-dark" />
+            <p class="p4-tagline">
+              Merancang ruang
+              <br />
+              yang bernilai.
+            </p>
+          </div>
+
+          <div class="p4-contact-col">
+            <div class="p4-wa-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp · +62 821-1857-0531</span>
+            </div>
+            <div class="p4-info-lines">
+              <strong>Instagram:</strong> @rimprojects89_ &nbsp;·&nbsp; <strong>Email:</strong> rimprojects89@gmail.com
+              <br />
+              Jl Edelweiss Blok D2 Komplek Permata Biru, Cinunuk, Cibiru, Bandung 40624
+              <br />
+              Senin – Jumat · 08.00 – 17.00 WIB
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="page-footer-bar">
+        <span>CV RIM PROJECTS · Portofolio Terbangun &amp; Konsultasi</span>
+        <span>04 / 04</span>
+      </footer>
+    </section>
+  </div>
+
+  <!-- Query param helper (?p=1..4) untuk export gambar PNG tajam per halaman -->
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const p = params.get("p");
+    if (p) {
+      document.querySelector(".pages-stack").style.padding = "0";
+      document.querySelector(".pages-stack").style.gap = "0";
+      document.querySelectorAll(".page").forEach((el) => {
+        if (el.id !== "page-" + p) el.style.display = "none";
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+---
+import { Globe, Mail, MessageCircle } from "lucide-react";
+import {
+  COMPANY_INFO,
+  SERVICES_LIST,
+  buildWhatsAppUrl,
+} from "../data/homeData";
+
+const waHref = buildWhatsAppUrl(
+  "Halo CV RIM PROJECTS, saya ingin berkonsultasi mengenai rencana proyek.",
+);
+
+const menuLinks = [
+  { label: "Beranda", href: "/" },
+  { label: "Portofolio", href: "/portofolio" },
+  { label: "Layanan", href: "/layanan" },
+  { label: "Tentang", href: "/tentang" },
+  { label: "Kontak", href: "/kontak" },
+];
+---
+
+<footer class="border-t border-hairline bg-surface text-ink">
+  <div class="mx-auto max-w-[1360px] px-5 pt-16 pb-10 sm:px-8 lg:px-10 lg:pt-20">
+    <!-- Top 4-Column Quiet Architectural Directory -->
+    <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <!-- Brand Column -->
+      <div class="lg:col-span-4">
+        <a
+          href="/"
+          aria-label={`${COMPANY_INFO.name} — Beranda`}
+          class="inline-block"
+        >
+          <img
+            src="/rim-projects-logo.png"
+            alt="Logo CV RIM PROJECTS"
+            width={132}
+            height={40}
+            class="h-10 w-auto object-contain object-left"
+          />
+        </a>
+
+        <p class="mt-6 text-2xl leading-[32px] font-light tracking-[-0.02em] text-ink sm:text-[28px] sm:leading-[36px]">
+          Merancang ruang
+          <br />
+          yang bernilai.
+        </p>
+
+        <div class="mt-6 flex items-center gap-2.5">
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp CV RIM PROJECTS"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-hairline text-ink-muted transition-colors hover:bg-chip hover:text-teal"
+          >
+            <MessageCircle className="h-4 w-4" />
+          </a>
+          <a
+            href={COMPANY_INFO.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Instagram ${COMPANY_INFO.instagramHandle} — ${COMPANY_INFO.name}`}
+            title={`Instagram ${COMPANY_INFO.instagramHandle}`}
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-hairline text-ink-muted transition-colors hover:bg-chip hover:text-teal"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="h-4 w-4"
+            >
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+          </a>
+          <a
+            href={`mailto:${COMPANY_INFO.email}`}
+            aria-label="Email CV RIM PROJECTS"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-hairline text-ink-muted transition-colors hover:bg-chip hover:text-teal"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Menu Navigation -->
+      <div class="lg:col-span-2">
+        <h3 class="text-[11px] font-medium tracking-[0.14em] text-ink-subtle uppercase">
+          Menu
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          {menuLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-ink-muted transition-colors hover:text-ink"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Services Navigation -->
+      <div class="lg:col-span-3">
+        <h3 class="text-[11px] font-medium tracking-[0.14em] text-ink-subtle uppercase">
+          Layanan
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-[15px]">
+          {SERVICES_LIST.map((service) => (
+            <li>
+              <a
+                href={`/layanan#${service.id}`}
+                class="text-ink-muted transition-colors hover:text-ink"
+              >
+                {service.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact Details -->
+      <div class="lg:col-span-3">
+        <h3 class="text-[11px] font-medium tracking-[0.14em] text-ink-subtle uppercase">
+          Kontak
+        </h3>
+        <div class="mt-4 space-y-3.5 text-[15px] leading-[24px] text-ink-muted">
+          <p>
+            <a
+              href={COMPANY_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-teal"
+            >
+              {COMPANY_INFO.addressLine1}
+              <br />
+              {COMPANY_INFO.addressLine2}
+            </a>
+          </p>
+          <p class="text-[13px] text-ink-subtle">{COMPANY_INFO.hours}</p>
+          <p>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block text-ink transition-colors hover:text-teal"
+            >
+              {COMPANY_INFO.phoneDisplay}
+            </a>
+            <a
+              href={`mailto:${COMPANY_INFO.email}`}
+              class="block transition-colors hover:text-teal"
+            >
+              {COMPANY_INFO.email}
+            </a>
+            <a
+              href={COMPANY_INFO.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block transition-colors hover:text-teal"
+            >
+              Instagram · {COMPANY_INFO.instagramHandle}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Hairline Legal Bar -->
+    <div class="mt-14 flex flex-col justify-between gap-3 border-t border-hairline pt-6 text-xs text-ink-subtle sm:flex-row sm:items-center">
+      <p>© 2026 {COMPANY_INFO.name} · Seluruh hak cipta dilindungi.</p>
+      <p>Perencanaan · Interior · Pengawasan · Bangun - Bandung</p>
+    </div>
+  </div>
+</footer>

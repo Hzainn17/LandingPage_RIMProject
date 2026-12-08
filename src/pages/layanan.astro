@@ -1,0 +1,808 @@
+---
+import {
+  ArrowDownRight,
+  Award,
+  Check,
+  Clock,
+  Compass,
+  Gift,
+  MessageSquare,
+  Minus,
+  RefreshCw,
+} from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import WorkflowInfographic from "../components/WorkflowInfographic";
+import ConsultationCta from "../components/ConsultationCta.astro";
+import Footer from "../components/Footer.astro";
+import { COMPANY_INFO, buildWhatsAppUrl } from "../data/homeData";
+import {
+  CONSTRUCTION_TIERS,
+  INTERIOR_PACKAGE,
+  PLANNING_PACKAGES,
+  SERVICE_GUARANTEES,
+  SERVICE_INDEX_ITEMS,
+} from "../data/servicesData";
+
+const planningPromoWaHref = buildWhatsAppUrl(
+  "Halo CV RIM PROJECTS, saya ingin berkonsultasi mengenai Jasa Desain Rumah & Bangunan dan promo diskon 50%.",
+);
+
+const interiorWaHref = buildWhatsAppUrl(INTERIOR_PACKAGE.waMessage);
+
+const supervisionWaHref = buildWhatsAppUrl(
+  "Halo CV RIM PROJECTS, saya tertarik berkonsultasi mengenai layanan Desain & Pengawasan (Supervisi Berkala).",
+);
+
+const buildWaHref = buildWhatsAppUrl(
+  "Halo CV RIM PROJECTS, saya tertarik berkonsultasi mengenai layanan Desain & Bangun (Design & Build).",
+);
+
+const pricelistWaHref = buildWhatsAppUrl(
+  "Halo CV RIM PROJECTS, saya ingin meminta rincian spesifikasi material lengkap (Standard, Premium, Luxury) dan berdiskusi tentang rencana proyek saya.",
+);
+---
+
+<Layout
+  title={`Layanan Studio — ${COMPANY_INFO.name} | Jasa Arsitek, Interior & Kontraktor Bandung`}
+  description="Informasi paket Jasa Desain Rumah & Bangunan, Interior Design Package, Desain & Pengawasan, serta Desain & Bangun CV RIM PROJECTS Bandung."
+  canonicalPath="/layanan"
+>
+  <Navbar client:load activeHref="/layanan" />
+
+  <main id="konten-utama">
+    <!-- Hero Banner (16:9 Architectural Showcase + Mist Fade) -->
+    <section class="relative w-full overflow-hidden bg-hero-deep">
+      <div class="relative pt-32 pb-28 sm:pt-36 sm:pb-32 lg:pt-[144px] lg:pb-[168px]">
+        <img
+          src="/services/desain-perencanaan.jpg"
+          alt="Karya arsitektur hunian modern dua lantai CV RIM PROJECTS"
+          fetchpriority="high"
+          decoding="async"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+        />
+
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-[#142630]/35 sm:bg-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(20,38,48,0.68) 0%, rgba(20,38,48,0.22) 34%, rgba(228,230,231,0) 80%);"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(90deg, rgba(20,38,48,0.84) 0%, rgba(22,42,52,0.64) 52%, rgba(22,42,52,0.26) 100%);"
+        ></div>
+
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32 lg:h-[136px]"
+          style="background: linear-gradient(180deg, rgba(228,230,231,0) 0%, #E4E6E7 100%);"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div class="flex items-end justify-between gap-8">
+            <h1 class="animate-hero-line-1 max-w-[1020px] text-4xl leading-[1.08] font-light tracking-[-0.034em] text-white sm:text-6xl lg:text-[84px] lg:leading-[90px]">
+              Empat Lingkup Layanan,
+              <br />
+              Satu Standar Presisi.
+            </h1>
+
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 176 64"
+              class="animate-deco-drift hidden h-[60px] w-[166px] shrink-0 lg:block"
+              fill="none"
+            >
+              <path
+                d="M2 62L36 2M22 62L56 2M42 62L76 2M62 62L96 2M82 62L116 2M102 62L136 2M122 62L156 2M142 62L174 4"
+                stroke="rgba(255,255,255,0.6)"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="animate-hero-meta mt-8 inline-flex items-center gap-3 rounded-full bg-ink/75 py-2.5 pr-5 pl-2.5 text-white backdrop-blur-md ring-1 ring-white/25">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-teal">
+              <Compass aria-hidden="true" className="h-4 w-4" />
+            </span>
+            <span class="text-xs font-normal tracking-tight text-white/95 sm:text-[14px]">
+              Perencanaan · Desain Interior · Pengawasan · Desain &amp; Bangun
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Service Index Strip (Clean Swiss Index — Distinct from /tentang) -->
+    <section class="relative z-20 -mt-14 px-5 sm:-mt-16 sm:px-8 lg:-mt-[88px] lg:px-10">
+      <div class="mx-auto max-w-[1280px]">
+        <nav
+          aria-label="Navigasi cepat lingkup layanan"
+          data-reveal
+          class="rounded-[22px] bg-surface p-2 shadow-[0_24px_56px_rgba(28,30,29,0.10)]"
+        >
+          <div class="grid grid-cols-1 divide-y divide-hairline sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-hairline">
+            {SERVICE_INDEX_ITEMS.map((item) => (
+              <a
+                href={`#${item.id}`}
+                class="group flex flex-col justify-between rounded-[14px] p-5 transition-colors hover:bg-chip/75 sm:p-6"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[12px] font-medium text-teal tabular-nums">
+                      {item.index}
+                    </span>
+                    <span class="rounded-full bg-chip px-2.5 py-0.5 text-[11px] font-medium text-ink-muted">
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <div class="mt-4 flex items-center justify-between gap-2">
+                    <span class="text-[18px] font-normal tracking-[-0.015em] text-ink transition-colors group-hover:text-teal">
+                      {item.title}
+                    </span>
+                    <ArrowDownRight
+                      aria-hidden="true"
+                      className="h-4 w-4 shrink-0 text-ink-subtle transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5 group-hover:text-teal"
+                    />
+                  </div>
+                </div>
+
+                <p class="mt-2.5 text-[13px] leading-[19px] text-ink-muted">
+                  {item.summary}
+                </p>
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <!-- 4 Core Guarantees Strip -->
+        <ul
+          role="list"
+          data-reveal
+          class="mt-6 grid grid-cols-1 gap-4 border-b border-rule/75 pt-2 pb-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+        >
+          {SERVICE_GUARANTEES.map((item) => (
+            <li class="flex items-start gap-3.5">
+              <span class="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-surface text-teal ring-1 ring-hairline">
+                {item.id === "konsultasi" && (
+                  <MessageSquare aria-hidden="true" className="h-4 w-4" />
+                )}
+                {item.id === "profesional" && (
+                  <Award aria-hidden="true" className="h-4 w-4" />
+                )}
+                {item.id === "revisi" && (
+                  <RefreshCw aria-hidden="true" className="h-4 w-4" />
+                )}
+                {item.id === "schedule" && (
+                  <Clock aria-hidden="true" className="h-4 w-4" />
+                )}
+              </span>
+              <div>
+                <p class="text-[14px] font-medium text-ink">{item.title}</p>
+                <p class="mt-0.5 text-[12.5px] leading-[19px] text-ink-muted">
+                  {item.detail}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 01 — Paket Desain Perencanaan (Jasa Desain Rumah & Bangunan) -->
+    <section
+      id="desain-perencanaan"
+      class="scroll-mt-24 px-5 pt-14 pb-10 sm:px-8 lg:px-10 lg:pt-18 lg:pb-12"
+    >
+      <div class="mx-auto max-w-[1280px]">
+        <div
+          data-reveal
+          class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
+          <div class="max-w-[600px]">
+            <p class="text-[13px] font-medium text-teal">
+              01 · Desain Perencanaan
+            </p>
+            <h2 class="mt-2.5 text-3xl leading-[1.15] font-light tracking-[-0.032em] text-ink sm:text-[42px] lg:text-[48px] lg:leading-[54px]">
+              Jasa Desain Rumah &amp; Bangunan.
+            </h2>
+          </div>
+
+          <p class="max-w-[440px] text-[15px] leading-[24px] text-ink-muted">
+            Pilih kedalaman dokumen perencanaan sesuai kesiapan proyek Anda —
+            mulai konsep ruang dan 3D visual hingga lembar kerja DED dan RAB.
+          </p>
+        </div>
+
+        <!-- Highlighted Discount 50% Promo Strip -->
+        <div
+          data-reveal
+          class="mt-7 flex flex-col justify-between gap-4 rounded-[18px] bg-teal-dark px-5 py-4 text-white shadow-[0_16px_36px_rgba(56,89,92,0.18)] sm:flex-row sm:items-center sm:px-7 sm:py-5"
+        >
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <span class="inline-flex shrink-0 items-center rounded-full bg-[#DDF2F3] px-3 py-1 text-[11.5px] font-semibold tracking-[0.06em] text-[#1C383B] uppercase">
+              Discount 50%
+            </span>
+            <p class="text-[14px] leading-[21px] text-white/95 sm:text-[15px]">
+              <strong class="font-medium text-white">
+                Potongan setengah harga biaya desain
+              </strong>{" "}
+              apabila pembangunan dilanjutkan bersama tim RIM PROJECTS.
+            </p>
+          </div>
+
+          <a
+            href={planningPromoWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group/promo inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-white/14 px-4 py-2 text-[12.5px] font-medium text-white ring-1 ring-white/25 transition-colors hover:bg-white hover:text-ink sm:self-auto"
+          >
+            <span>Klaim promo via WA</span>
+            <span
+              aria-hidden="true"
+              class="transition-transform duration-300 group-hover/promo:translate-x-0.5"
+            >
+              →
+            </span>
+          </a>
+        </div>
+
+        <!-- 3 Package Comparison Cards -->
+        <div class="mt-10 grid grid-cols-1 gap-5 lg:mt-12 lg:grid-cols-3">
+          {PLANNING_PACKAGES.map((pkg) => {
+            const pkgWaHref = buildWhatsAppUrl(pkg.waMessage);
+            const isDark = Boolean(pkg.highlighted);
+
+            return (
+              <article
+                data-reveal
+                class:list={[
+                  "flex flex-col justify-between rounded-[22px] p-7 transition-shadow duration-300 sm:p-8",
+                  isDark
+                    ? "bg-ink text-white shadow-[0_24px_56px_rgba(28,30,29,0.16)]"
+                    : "bg-surface text-ink shadow-[0_18px_48px_rgba(28,30,29,0.05)] hover:shadow-[0_22px_56px_rgba(28,30,29,0.08)]",
+                ]}
+              >
+                <div>
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <p
+                        class:list={[
+                          "text-[12px] font-medium tracking-[0.1em] uppercase",
+                          isDark ? "text-[#9AD0D4]" : "text-teal",
+                        ]}
+                      >
+                        {pkg.name}
+                      </p>
+                      <h3
+                        class:list={[
+                          "mt-1.5 text-[20px] font-normal tracking-[-0.015em]",
+                          isDark ? "text-white" : "text-ink",
+                        ]}
+                      >
+                        {pkg.tagline}
+                      </h3>
+                    </div>
+
+                    {isDark && (
+                      <span class="shrink-0 rounded-full bg-white/12 px-2.5 py-1 text-[11px] font-medium text-[#9AD0D4] ring-1 ring-white/20">
+                        Terlengkap
+                      </span>
+                    )}
+                  </div>
+
+                  <!-- Package Scope & Order Info Row -->
+                  <div
+                    class:list={[
+                      "mt-6 border-b pb-5",
+                      isDark ? "border-white/15" : "border-hairline",
+                    ]}
+                  >
+                    <p
+                      class:list={[
+                        "text-[14px] font-medium",
+                        isDark ? "text-[#9AD0D4]" : "text-teal",
+                      ]}
+                    >
+                      {pkg.rateLabel}
+                    </p>
+                    <p
+                      class:list={[
+                        "mt-1 text-[12.5px]",
+                        isDark ? "text-white/70" : "text-ink-subtle",
+                      ]}
+                    >
+                      {pkg.minOrder}
+                    </p>
+                  </div>
+
+                  <!-- Deliverables Checklist -->
+                  <ul role="list" class="mt-6 space-y-4">
+                    {pkg.deliverables.map((item) => (
+                      <li
+                        class:list={[
+                          "flex items-start gap-3",
+                          !item.included &&
+                            (isDark ? "opacity-45" : "opacity-50"),
+                        ]}
+                      >
+                        <span
+                          class:list={[
+                            "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full",
+                            item.included
+                              ? isDark
+                                ? "bg-[#9AD0D4]/20 text-[#9AD0D4]"
+                                : "bg-[#E7F0F0] text-teal"
+                              : isDark
+                                ? "bg-white/10 text-white/50"
+                                : "bg-chip text-ink-subtle",
+                          ]}
+                        >
+                          {item.included ? (
+                            <Check aria-hidden="true" className="h-3.5 w-3.5" />
+                          ) : (
+                            <Minus aria-hidden="true" className="h-3 w-3" />
+                          )}
+                        </span>
+                        <div>
+                          <p
+                            class:list={[
+                              "text-[14px] font-medium",
+                              item.included
+                                ? isDark
+                                  ? "text-white"
+                                  : "text-ink"
+                                : isDark
+                                  ? "text-white/60 line-through"
+                                  : "text-ink-subtle line-through",
+                            ]}
+                          >
+                            {item.label}
+                          </p>
+                          <p
+                            class:list={[
+                              "mt-0.5 text-[12.5px] leading-[18px]",
+                              isDark ? "text-white/70" : "text-ink-muted",
+                            ]}
+                          >
+                            {item.hint}
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* Optional Add-on & Bonus */}
+                  {(pkg.addOnInterior || pkg.bonusBoxTitle) && (
+                    <div
+                      class:list={[
+                        "mt-6 space-y-2.5 rounded-[14px] p-4",
+                        isDark
+                          ? "bg-white/8 ring-1 ring-white/14"
+                          : "bg-chip/80 ring-1 ring-hairline",
+                      ]}
+                    >
+                      {pkg.bonusBoxTitle && pkg.bonusBoxItems && (
+                        <div>
+                          <div class="flex items-center gap-2 text-[12.5px] font-medium text-[#9AD0D4]">
+                            <Gift aria-hidden="true" className="h-3.5 w-3.5" />
+                            <span>{pkg.bonusBoxTitle}</span>
+                          </div>
+                          <p class="mt-1 text-[12px] text-white/80">
+                            {pkg.bonusBoxItems.join(" · ")}
+                          </p>
+                        </div>
+                      )}
+
+                      {pkg.addOnInterior && (
+                        <p
+                          class:list={[
+                            "text-[12px]",
+                            pkg.bonusBoxTitle &&
+                              isDark &&
+                              "border-t border-white/12 pt-2.5",
+                            isDark ? "text-white/85" : "text-ink",
+                          ]}
+                        >
+                          <span class="font-medium">+ {pkg.addOnInterior}</span>
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <!-- Card Footer CTA -->
+                <div
+                  class:list={[
+                    "mt-7 border-t pt-5",
+                    isDark ? "border-white/15" : "border-hairline",
+                  ]}
+                >
+                  <a
+                    href={pkgWaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[
+                      "group/link inline-flex items-center gap-2 border-b pb-1 text-sm font-medium transition-colors",
+                      isDark
+                        ? "border-white/60 text-white hover:border-[#9AD0D4] hover:text-[#9AD0D4]"
+                        : "border-ink text-ink hover:border-teal hover:text-teal",
+                    ]}
+                  >
+                    <span>Tanya pricelist {pkg.name}</span>
+                    <span
+                      aria-hidden="true"
+                      class="transition-transform duration-300 group-hover/link:translate-x-1"
+                    >
+                      →
+                    </span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 text-[12.5px] text-ink-muted">
+          <p>
+            *Minimum order 80 m². Berlaku potongan biaya desain 50% apabila
+            pembangunan dikerjakan bersama tim RIM PROJECTS.
+          </p>
+          <a
+            href={planningPromoWaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-teal hover:underline"
+          >
+            Tanya simulasi biaya sesuai luas bangunan →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 — Interior Design Package -->
+    <section
+      id="desain-interior"
+      class="scroll-mt-24 px-5 py-8 sm:px-8 lg:px-10 lg:py-12"
+    >
+      <div class="mx-auto max-w-[1280px]">
+        <article
+          data-reveal
+          class="overflow-hidden rounded-[24px] bg-surface shadow-[0_18px_48px_rgba(28,30,29,0.05)] lg:grid lg:grid-cols-12"
+        >
+          <!-- Left Photo Showcase (5 cols) -->
+          <div class="relative aspect-[4/3] overflow-hidden bg-chip lg:col-span-5 lg:aspect-auto">
+            <img
+              src={INTERIOR_PACKAGE.image}
+              alt={INTERIOR_PACKAGE.imageAlt}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-[center_45%]"
+            />
+          </div>
+
+          <!-- Right Editorial Content (7 cols) -->
+          <div class="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-12">
+            <div>
+              <div class="flex flex-col justify-between gap-5 border-b border-hairline pb-7 sm:flex-row sm:items-end">
+                <div>
+                  <p class="text-[13px] font-medium text-teal">
+                    02 · Desain Interior
+                  </p>
+                  <h2 class="mt-2 text-3xl leading-[1.15] font-light tracking-[-0.03em] text-ink sm:text-[38px]">
+                    {INTERIOR_PACKAGE.title}.
+                  </h2>
+                </div>
+
+                <div class="sm:text-right">
+                  <p class="text-[15px] font-medium text-ink">
+                    {INTERIOR_PACKAGE.rateLabel}
+                  </p>
+                  <p class="mt-1 text-[12.5px] font-medium text-teal">
+                    {INTERIOR_PACKAGE.minOrder} · Pricelist via WA
+                  </p>
+                </div>
+              </div>
+
+              <!-- Highlighted 50% Promo Banner -->
+              <div class="mt-5 flex flex-wrap items-center gap-3 rounded-[14px] bg-[#E7F2F2] px-4 py-3 ring-1 ring-teal/35">
+                <span class="inline-flex shrink-0 items-center rounded-full bg-teal px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.06em] text-white uppercase">
+                  Discount 50%
+                </span>
+                <p class="text-[13px] leading-[19px] font-medium text-ink">
+                  {INTERIOR_PACKAGE.promo}
+                </p>
+              </div>
+
+              <!-- 2x2 Interior Deliverables -->
+              <div class="mt-7 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
+                {INTERIOR_PACKAGE.deliverables.map((item) => (
+                  <div>
+                    <p class="text-[11.5px] font-medium text-teal tabular-nums">
+                      {item.index}
+                    </p>
+                    <h3 class="mt-1 text-[16px] font-medium text-ink">
+                      {item.title}
+                    </h3>
+                    <p class="mt-1.5 text-[13.5px] leading-[21px] text-ink-muted">
+                      {item.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-8 flex flex-col justify-between gap-4 border-t border-hairline pt-6 sm:flex-row sm:items-center">
+              <p class="text-[12px] text-ink-subtle">
+                {INTERIOR_PACKAGE.footnotes.join(" · ")}
+              </p>
+
+              <a
+                href={interiorWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group/link inline-flex items-center gap-2 self-start border-b border-ink pb-1 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal sm:self-auto"
+              >
+                <span>Minta pricelist Desain Interior</span>
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-300 group-hover/link:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 03 & 04 — Pengawasan & Desain Bangun -->
+    <section class="px-5 py-8 sm:px-8 lg:px-10 lg:py-12">
+      <div class="mx-auto max-w-[1280px]">
+        <div
+          data-reveal
+          class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end"
+        >
+          <div class="max-w-[580px]">
+            <p class="text-[13px] font-medium text-teal">
+              03 &amp; 04 · Pelaksanaan Lapangan
+            </p>
+            <h2 class="mt-2.5 text-3xl leading-[1.15] font-light tracking-[-0.032em] text-ink sm:text-[42px] lg:text-[46px] lg:leading-[52px]">
+              Pengawasan &amp; Desain Bangun.
+            </h2>
+          </div>
+
+          <p class="max-w-[420px] text-[15px] leading-[24px] text-ink-muted">
+            Pilih pendampingan supervisi berkala bila sudah memiliki pelaksana,
+            atau serahkan seluruh proses desain hingga serah kunci kepada tim
+            kontraktor kami.
+          </p>
+        </div>
+
+        <!-- 2 Cards: Pengawasan & Design-Build -->
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <article
+            id="desain-dan-pengawasan"
+            data-reveal
+            class="group flex scroll-mt-24 flex-col justify-between rounded-[20px] bg-surface p-6 shadow-[0_18px_48px_rgba(28,30,29,0.05)] sm:p-7"
+          >
+            <div>
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-chip">
+                <img
+                  src="/services/desain-pengawasan.jpg"
+                  alt="Pendampingan pengawasan dan kontrol lapangan CV RIM PROJECTS"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-[center_35%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <p class="mt-6 text-[12.5px] font-medium text-teal tabular-nums">
+                03 / Supervisi Berkala · Kontrol Kualitas
+              </p>
+              <h3 class="mt-2 text-2xl font-normal tracking-[-0.02em] text-ink sm:text-[26px]">
+                Desain &amp; Pengawasan
+              </h3>
+              <p class="mt-3 text-[14.5px] leading-[23px] text-ink-muted">
+                Paket perencanaan lengkap ditambah kunjungan pengawasan berkala
+                di lokasi untuk memastikan detail struktur, material, dan
+                finishing berjalan akurat sesuai gambar DED.
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                {[
+                  "Dokumen Desain Lengkap",
+                  "Jadwal Supervisi Berkala",
+                  "Kontrol Kesesuaian DED",
+                  "Laporan Progres Lapangan",
+                ].map((chip) => (
+                  <span class="rounded-[6px] bg-chip px-3 py-1.5 text-[12px] text-ink">
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-7 border-t border-hairline pt-5">
+              <a
+                href={supervisionWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group/link inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+              >
+                <span>Konsultasikan desain &amp; pengawasan</span>
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-300 group-hover/link:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          </article>
+
+          <article
+            id="desain-dan-bangun"
+            data-reveal
+            class="group flex scroll-mt-24 flex-col justify-between rounded-[20px] bg-surface p-6 shadow-[0_18px_48px_rgba(28,30,29,0.05)] sm:p-7"
+          >
+            <div>
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-chip">
+                <img
+                  src="/services/desain-bangun.jpg"
+                  alt="Hunian selesai paket Desain dan Bangun CV RIM PROJECTS"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-2">
+                <p class="text-[12.5px] font-medium text-teal tabular-nums">
+                  04 / Design &amp; Build · Garansi 90 Hari
+                </p>
+                <span class="rounded-full bg-[#1C2A2E] px-3 py-1 text-[11px] font-medium text-[#9AD0D4]">
+                  Terima Beres
+                </span>
+              </div>
+
+              <h3 class="mt-2 text-2xl font-normal tracking-[-0.02em] text-ink sm:text-[26px]">
+                Desain &amp; Bangun
+              </h3>
+              <p class="mt-3 text-[14.5px] leading-[23px] text-ink-muted">
+                Solusi terima beres satu pintu mulai dari survei, desain, RAB
+                terbuka, konstruksi sipil &amp; MEP oleh tim internal, hingga
+                serah kunci dengan jaminan pemeliharaan 90 hari.
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                {[
+                  "Diskon Desain 50%",
+                  "RAB Terbuka & Terukur",
+                  "Laporan Progres Berkala",
+                  "Garansi Mutu 90 Hari",
+                ].map((chip) => (
+                  <span class="rounded-[6px] bg-chip px-3 py-1.5 text-[12px] text-ink">
+                    {chip}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="mt-7 border-t border-hairline pt-5">
+              <a
+                href={buildWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group/link inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
+              >
+                <span>Konsultasikan desain &amp; bangun</span>
+                <span
+                  aria-hidden="true"
+                  class="transition-transform duration-300 group-hover/link:translate-x-1"
+                >
+                  →
+                </span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 3-Tier Construction Specification Strip -->
+        <div
+          data-reveal
+          class="mt-6 rounded-[20px] bg-surface p-7 shadow-[0_18px_48px_rgba(28,30,29,0.05)] sm:p-10"
+        >
+          <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+            <div>
+              <p class="text-[12.5px] font-medium text-teal">
+                Estimasi konstruksi
+              </p>
+              <h3 class="mt-1.5 text-2xl leading-[1.2] font-light tracking-[-0.028em] text-ink sm:text-[30px]">
+                Tiga kelas spesifikasi Desain &amp; Bangun.
+              </h3>
+            </div>
+
+            <a
+              href={pricelistWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group inline-flex items-center gap-2 self-start border-b border-ink pb-1 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal lg:self-end"
+            >
+              <span>Minta pricelist &amp; spesifikasi material lengkap</span>
+              <span
+                aria-hidden="true"
+                class="transition-transform duration-300 group-hover:translate-x-1"
+              >
+                →
+              </span>
+            </a>
+          </div>
+
+          <div class="mt-7 grid grid-cols-1 gap-7 border-t border-hairline pt-7 md:grid-cols-3 md:gap-0">
+            {CONSTRUCTION_TIERS.map((tier, idx) => (
+              <div
+                class:list={[
+                  "flex flex-col justify-between",
+                  idx === 0 && "md:pr-8",
+                  idx === 1 &&
+                    "border-t border-hairline pt-6 md:border-t-0 md:border-l md:px-8 md:pt-0",
+                  idx === 2 &&
+                    "border-t border-hairline pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0",
+                ]}
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="text-[13px] font-medium text-ink">
+                      {tier.name}
+                    </h4>
+                    {tier.recommended && (
+                      <span class="rounded-full bg-[#E7F0F0] px-2.5 py-0.5 text-[11px] font-medium text-teal">
+                        Paling diminati
+                      </span>
+                    )}
+                  </div>
+                  <p class="mt-2 text-[18px] font-normal tracking-[-0.015em] text-teal sm:text-[20px]">
+                    {tier.focusLabel}
+                  </p>
+                  <p class="mt-2.5 text-[13.5px] leading-[21px] text-ink-muted">
+                    {tier.summary}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p class="mt-6 border-t border-hairline pt-4 text-[12px] leading-[19px] text-ink-subtle">
+            *Estimasi biaya konstruksi per m² disesuaikan dengan desain dan
+            kondisi lahan proyek (asumsi lahan sudah matang dan rata).
+            Penyesuaian dilakukan bila diperlukan galian/urugan ekstrem,
+            pembongkaran bangunan lama, turap penahan tanah, atau akses logistik
+            khusus.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section — Infografis Interaktif Alur Kerja Sama & Proses -->
+    <section
+      id="alur-kerja"
+      class="scroll-mt-20 px-5 pt-10 pb-18 sm:px-8 lg:px-10 lg:pt-14 lg:pb-24"
+    >
+      <div data-reveal>
+        <WorkflowInfographic client:load />
+      </div>
+    </section>
+
+    <ConsultationCta />
+  </main>
+
+  <Footer />
+</Layout>

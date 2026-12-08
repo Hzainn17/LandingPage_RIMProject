@@ -1,0 +1,250 @@
+---
+import { ArrowDown, Pause, Play } from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import PortfolioGallery from "../components/PortfolioGallery";
+import ConsultationCta from "../components/ConsultationCta.astro";
+import Footer from "../components/Footer.astro";
+import { COMPANY_INFO, STUDIO_STATS } from "../data/homeData";
+import { CRAFT_PILLARS } from "../data/portfolioData";
+
+const highlightStats = STUDIO_STATS.filter((stat) => stat.id !== "founded");
+---
+
+<Layout
+  title={`Portofolio Karya — ${COMPANY_INFO.name} | Arsitek, Interior & Kontraktor Bandung`}
+  description="Kumpulan karya Desain Perencanaan, Desain Interior, hingga hasil nyata Desain & Bangun hunian modern CV RIM PROJECTS di Bandung dan sekitarnya."
+  canonicalPath="/portofolio"
+>
+  <Navbar client:load activeHref="/portofolio" />
+
+  <main id="konten-utama">
+    <!-- Dark Architectural Monograph Exhibition Header (Distinct from Light/Mist Heroes) -->
+    <section class="relative w-full overflow-hidden bg-[#161918] pt-28 pb-16 text-white sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24">
+      <div class="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Editorial Typography & Studio Metrics -->
+          <div class="lg:col-span-6">
+            <span class="inline-flex items-center rounded-full bg-white/10 px-3.5 py-1.5 text-[11.5px] font-medium tracking-[0.12em] text-[#9AD0D4] uppercase ring-1 ring-white/15">
+              Arsip Karya Studio · {COMPANY_INFO.foundedYear}–2026
+            </span>
+
+            <h1 class="animate-hero-line-1 mt-6 text-4xl leading-[1.06] font-light tracking-[-0.035em] text-white sm:text-6xl lg:text-[74px] lg:leading-[78px]">
+              Karya Nyata
+              <br />
+              dari Konsep
+              <br />
+              ke Bangunan.
+            </h1>
+
+            <p class="animate-hero-line-2 mt-6 max-w-[500px] text-[15.5px] leading-[25px] text-white/75">
+              Setiap proyek di studio kami melalui validasi tata ruang,
+              visualisasi 3D realistis, lembar kerja DED, hingga kontrol eksekusi
+              di lapangan.
+            </p>
+
+            <dl class="animate-hero-meta mt-9 grid grid-cols-3 gap-6 border-t border-white/15 pt-7">
+              {highlightStats.map((stat) => (
+                <div>
+                  <dt class="text-[11.5px] leading-snug text-white/60">
+                    {stat.label}
+                  </dt>
+                  <dd class="mt-1.5 text-2xl font-light tracking-[-0.03em] text-white tabular-nums sm:text-[32px]">
+                    {stat.target}
+                    <span class="text-[#9AD0D4]">{stat.suffix}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <!-- Right Interactive Architectural Showreel Showcase -->
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-[24px] bg-[#1E2221] shadow-[0_28px_72px_rgba(0,0,0,0.45)] ring-1 ring-white/14">
+              <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#121514]">
+                <img
+                  src="/portfolio/showreel-cover.jpg?wm=3"
+                  alt="Karya arsitektur hunian CV RIM PROJECTS"
+                  draggable="false"
+                  data-protected-media
+                  fetchpriority="high"
+                  decoding="async"
+                  class="protected-media absolute inset-0 h-full w-full object-cover object-[center_35%]"
+                />
+                <video
+                  data-portofolio-video
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  disablepictureinpicture
+                  aria-hidden="true"
+                  poster="/portfolio/showreel-cover.jpg?wm=3"
+                  class="hero-bg-video pointer-events-none absolute inset-0 h-full w-full object-cover object-[center_45%]"
+                >
+                  <source src="/videos/hero-showreel.mp4" type="video/mp4" />
+                </video>
+
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#161918]/70 via-transparent to-transparent"
+                ></div>
+
+                <!-- Accessible WCAG 2.2.2 Play / Pause Showreel Toggle -->
+                <button
+                  type="button"
+                  data-showreel-toggle
+                  aria-label="Jeda video showreel arsitektur"
+                  class="absolute right-4 bottom-4 inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-full bg-ink/80 px-3.5 py-2 text-[12px] font-medium text-white backdrop-blur-md ring-1 ring-white/25 transition-colors hover:bg-white hover:text-ink"
+                >
+                  <span data-icon-pause class="inline-flex items-center gap-1.5">
+                    <Pause aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>Jeda showreel</span>
+                  </span>
+                  <span
+                    data-icon-play
+                    hidden
+                    class="inline-flex items-center gap-1.5"
+                  >
+                    <Play aria-hidden="true" className="h-3.5 w-3.5" />
+                    <span>Putar showreel</span>
+                  </span>
+                </button>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4.5">
+                <div>
+                  <p class="text-[11px] font-medium tracking-[0.12em] text-[#9AD0D4] uppercase">
+                    Studio Showreel
+                  </p>
+                  <p class="mt-0.5 text-[13px] text-white/75">
+                    Desain Perencanaan · Interior · Design &amp; Build
+                  </p>
+                </div>
+
+                <a
+                  href="#katalog-proyek"
+                  class="group inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[12.5px] font-medium text-white ring-1 ring-white/15 transition-colors hover:bg-white hover:text-ink"
+                >
+                  <span>Jelajahi karya</span>
+                  <ArrowDown
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-0.5"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Portfolio Catalog (Asymmetric Lookbook + Index Ledger + Lightbox) -->
+    <PortfolioGallery client:load />
+
+    <!-- Editorial Craft & Detail Triptych -->
+    <section class="px-5 pt-2 pb-16 sm:px-8 lg:px-10 lg:pb-20">
+      <div
+        data-reveal
+        class="mx-auto max-w-[1280px] rounded-[26px] bg-ink p-7 text-white shadow-[0_24px_60px_rgba(28,30,29,0.12)] sm:p-10 lg:p-12"
+      >
+        <div class="flex flex-col justify-between gap-6 border-b border-white/15 pb-8 lg:flex-row lg:items-end">
+          <div class="max-w-[560px]">
+            <p class="text-[13px] font-medium text-[#9AD0D4]">
+              Karakteristik karya
+            </p>
+            <h2 class="mt-2.5 text-3xl leading-[1.15] font-light tracking-[-0.032em] text-white sm:text-[40px]">
+              Estetika arsitektur yang teruji di lapangan.
+            </h2>
+          </div>
+
+          <a
+            href="/layanan#desain-perencanaan"
+            class="group inline-flex items-center gap-2 self-start border-b border-white/55 pb-1 text-sm font-medium text-white transition-colors hover:border-[#9AD0D4] hover:text-[#9AD0D4] lg:self-end"
+          >
+            <span>Lihat pilihan paket perencanaan &amp; interior</span>
+            <span
+              aria-hidden="true"
+              class="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {CRAFT_PILLARS.map((pillar) => (
+            <article class="group">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-white/8">
+                <img
+                  src={`${pillar.image}?wm=3`}
+                  alt={pillar.alt}
+                  draggable="false"
+                  data-protected-media
+                  loading="lazy"
+                  decoding="async"
+                  class="protected-media h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+              </div>
+              <p class="mt-4 text-[11.5px] font-medium text-[#9AD0D4] tabular-nums">
+                {pillar.index}
+              </p>
+              <h3 class="mt-1 text-[18px] font-normal text-white">
+                {pillar.title}
+              </h3>
+              <p class="mt-1.5 text-[13.5px] leading-[21px] text-white/75">
+                {pillar.caption}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <ConsultationCta />
+  </main>
+
+  <Footer />
+</Layout>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-protected-media]")
+    .forEach((el) => {
+      el.addEventListener("contextmenu", (event) => event.preventDefault());
+    });
+
+  const video = document.querySelector<HTMLVideoElement>("[data-portofolio-video]");
+  const toggleBtn = document.querySelector<HTMLButtonElement>("[data-showreel-toggle]");
+
+  if (video && toggleBtn) {
+    const pauseSpan = toggleBtn.querySelector<HTMLElement>("[data-icon-pause]");
+    const playSpan = toggleBtn.querySelector<HTMLElement>("[data-icon-play]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const syncUi = (isPaused: boolean) => {
+      if (pauseSpan) pauseSpan.hidden = isPaused;
+      if (playSpan) playSpan.hidden = !isPaused;
+      toggleBtn.setAttribute(
+        "aria-label",
+        isPaused ? "Putar video showreel arsitektur" : "Jeda video showreel arsitektur"
+      );
+    };
+
+    if (reducedMotion) {
+      video.pause();
+      toggleBtn.hidden = true;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      if (video.paused) {
+        void video.play();
+        syncUi(false);
+      } else {
+        video.pause();
+        syncUi(true);
+      }
+    });
+  }
+</script>

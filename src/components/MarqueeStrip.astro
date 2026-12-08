@@ -1,0 +1,28 @@
+---
+import { MARQUEE_ITEMS } from "../data/homeData";
+---
+
+<section
+  aria-label="Layanan dan standar studio"
+  class="marquee-shell overflow-hidden bg-ink py-6 text-white sm:py-7"
+>
+  <div class="marquee-track flex items-center">
+    {[0, 1].map((dupIndex) => (
+      <div
+        aria-hidden={dupIndex === 1 ? "true" : undefined}
+        class="flex shrink-0 items-center"
+      >
+        {MARQUEE_ITEMS.map((item) => (
+          <div class="flex shrink-0 items-center">
+            <span class="px-6 text-xl font-light tracking-[-0.02em] text-white/92 sm:px-8 sm:text-2xl lg:text-[28px]">
+              {item}
+            </span>
+            <span aria-hidden="true" class="text-base text-teal sm:text-lg">
+              ✦
+            </span>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>

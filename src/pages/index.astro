@@ -4,14 +4,27 @@ import Navbar from "../components/Navbar";
 import HeroSection from "../components/HeroSection.astro";
 import AboutBento from "../components/AboutBento.astro";
 import ServicesMatrix from "../components/ServicesMatrix";
+import MarqueeStrip from "../components/MarqueeStrip.astro";
+import PortfolioShowcase from "../components/PortfolioShowcase";
+import StatsBanner from "../components/StatsBanner";
+import TestimonialsCarousel from "../components/TestimonialsCarousel";
+import ConsultationCta from "../components/ConsultationCta.astro";
+import Footer from "../components/Footer.astro";
 ---
 
 <Layout>
-  <Navbar client:load />
+  <Navbar client:load activeHref="/" />
 
   <main id="konten-utama">
     <HeroSection />
     <AboutBento />
     <ServicesMatrix client:visible />
+    <MarqueeStrip />
+    <PortfolioShowcase client:visible />
+    <StatsBanner client:load />
+    <TestimonialsCarousel client:visible />
+    <ConsultationCta />
   </main>
+
+  <Footer />
 </Layout>

@@ -1,17 +1,18 @@
 ---
-import { LEADERS, STUDIO_PRINCIPLES } from "../data/homeData";
+import { ArrowUpRight } from "lucide-react";
+import { COMPANY_INFO, STUDIO_PRINCIPLES } from "../data/homeData";
 ---
 
 <section
   id="tentang"
-  class="relative z-20 -mt-24 px-5 sm:-mt-28 sm:px-8 lg:-mt-[120px] lg:px-10"
+  class="relative z-20 -mt-24 scroll-mt-20 px-5 sm:-mt-28 sm:px-8 lg:-mt-[120px] lg:px-10"
 >
   <div
     data-reveal
     class="mx-auto max-w-[1280px] rounded-[20px] bg-surface p-7 shadow-[0_24px_56px_rgba(28,30,29,0.08)] sm:p-10 lg:px-14 lg:py-14"
   >
-    <!-- Top Editorial Split: Narrative Left + Founder/Co-Founder Poster Cards Right -->
-    <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+    <!-- Top Editorial Split: Narrative Left + Cohesive Studio Bento Right (Option 3) -->
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-8">
       <!-- Left Studio Narrative -->
       <div class="flex flex-col justify-between lg:col-span-5 lg:pr-2">
         <div>
@@ -20,8 +21,8 @@ import { LEADERS, STUDIO_PRINCIPLES } from "../data/homeData";
             Kami merancang rumah yang tumbuh bersama penghuninya.
           </h2>
           <p class="mt-6 text-[15px] leading-[25px] text-ink-muted">
-            RIM Projects adalah studio arsitektur dan konstruksi di Bandung.
-            Sejak 2019 kami menangani perencanaan, interior, pengawasan, hingga
+            RIM Projects adalah studio arsitektur dan konstruksi berbasis di
+            Bandung. Kami menangani perencanaan, interior, pengawasan, hingga
             pembangunan dengan satu tim yang sama dari gambar pertama sampai
             serah kunci.
           </p>
@@ -29,7 +30,7 @@ import { LEADERS, STUDIO_PRINCIPLES } from "../data/homeData";
 
         <div class="mt-8 lg:mt-11">
           <a
-            href="#layanan"
+            href="/tentang"
             class="group inline-flex items-center gap-2 border-b border-ink pb-1.5 text-sm font-medium text-ink transition-colors hover:border-teal hover:text-teal"
           >
             <span>Kenali studio kami</span>
@@ -43,80 +44,74 @@ import { LEADERS, STUDIO_PRINCIPLES } from "../data/homeData";
         </div>
       </div>
 
-      <!-- Right Two Poster Portrait Cards (B&W Default -> Full Natural Color on Hover) -->
-      <div class="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:col-span-7">
-        {LEADERS.map((leader) => (
-          <article class="group cursor-pointer select-none">
-            <div
-              class="relative aspect-[306/388] w-full overflow-hidden rounded-t-[10px]"
-              style="background: linear-gradient(180deg, #EDF3F6 0%, #BBD3DC 28%, #3F6F80 64%, #285261 100%);"
-            >
-              <!-- Subtle Architectural Diagonal Light Ray -->
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 306 388"
-                preserveAspectRatio="none"
-                class="pointer-events-none absolute inset-0 h-full w-full"
-              >
-                <polygon
-                  points="160,0 306,0 306,280"
-                  fill="rgba(255,255,255,0.22)"
-                />
-              </svg>
+      <!-- Middle & Right Studio Architecture Bento (Studio Space + Identity Highlights) -->
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 lg:col-span-7">
+        <!-- Cohesive Studio Workspace Photograph -->
+        <article class="group relative aspect-[4/5] min-h-[340px] w-full overflow-hidden rounded-[16px] bg-hero-deep sm:col-span-7 sm:aspect-auto">
+          <img
+            src="/about/bento-studio-room.jpg"
+            alt="Suasana ruang kerja dan diskusi material studio arsitektur CV RIM PROJECTS Bandung"
+            width={896}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <div
+            aria-hidden="true"
+            class="pointer-events-none absolute inset-0"
+            style="background: linear-gradient(180deg, rgba(20,38,46,0.04) 0%, rgba(20,38,46,0.14) 50%, rgba(20,38,46,0.84) 100%);"
+          />
+          <div class="relative z-10 flex h-full flex-col justify-end p-5.5 sm:p-6">
+            <p class="text-[11px] font-medium tracking-[0.12em] text-[#CFE0E2] uppercase">
+              Studio Arsitektur &amp; Konstruksi
+            </p>
+            <p class="mt-1.5 max-w-[260px] text-[14.5px] leading-[21px] text-white/95">
+              Ruang diskusi konsep, material &amp; gambar kerja bersama tim.
+            </p>
+          </div>
+        </article>
 
-              <!-- Top-Left Editorial Poster Metadata -->
-              <div class="relative z-20 pt-4 pl-4.5">
-                <p class="text-[11px] font-bold tracking-[0.09em] text-ink">
-                  {leader.badge}
-                </p>
-                <div class="mt-1 space-y-0.5 text-[11.5px] leading-[15px] text-[#4A5250]">
-                  {leader.tags.map((tag) => (
-                    <p>{tag}</p>
-                  ))}
-                </div>
-              </div>
-
-              <!-- Enlarged Transparent Cutout Portrait: B&W Default -> Color on Hover -->
-              <img
-                src={leader.cutoutSrc}
-                alt={leader.alt}
-                width={leader.width}
-                height={leader.height}
-                loading="lazy"
-                decoding="async"
-                class:list={[
-                  "pointer-events-none absolute z-10 w-auto max-w-none -translate-x-1/2 object-contain object-bottom grayscale contrast-[1.12] brightness-[1.02] transition-all duration-500 ease-out group-hover:scale-[1.035] group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100",
-                  leader.portraitPositionClass,
-                ]}
-              />
-
-              <!-- Subtle Hero-Blue Waist Mist Above Slanted Cut -->
-              <div
-                aria-hidden="true"
-                class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[86px] transition-opacity duration-500 group-hover:opacity-75"
-                style="background: linear-gradient(180deg, rgba(40,82,97,0) 0%, rgba(40,82,97,0.78) 78%, rgba(40,82,97,0.95) 100%);"
-              />
-
-              <!-- Sharp White Slanted Base Cut (Matching Poster Reference) -->
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 306 24"
-                preserveAspectRatio="none"
-                class="pointer-events-none absolute inset-x-0 -bottom-px z-30 h-[22px] w-full"
-              >
-                <polygon points="0,20 306,0 306,24 0,24" fill="#FFFFFF" />
-              </svg>
-            </div>
-
-            <!-- Bold Condensed/Editorial Name & Role Below Slant -->
-            <div class="pt-2.5">
-              <h3 class="text-[18px] font-bold tracking-[-0.015em] text-ink transition-colors duration-300 group-hover:text-hero-deep">
-                {leader.name}
+        <!-- Stacked Architectural Identity & Location Cards -->
+        <div class="flex flex-col gap-4 sm:col-span-5">
+          <div class="flex flex-1 flex-col justify-between rounded-[16px] bg-[#1C2A2E] p-6 text-white">
+            <p class="text-[11px] font-medium tracking-[0.12em] text-[#9AD0D4] uppercase">
+              Sejak {COMPANY_INFO.foundedYear} · Bandung
+            </p>
+            <div class="mt-6">
+              <h3 class="text-[28px] leading-tight font-light tracking-[-0.028em] text-white">
+                Satu Atap
               </h3>
-              <p class="mt-0.5 text-[12.5px] text-ink-muted">{leader.role}</p>
+              <p class="mt-2 text-[13px] leading-[20px] text-white/78">
+                Desain arsitektur, interior, dan konstruksi terintegrasi penuh
+                di dalam satu studio.
+              </p>
             </div>
-          </article>
-        ))}
+          </div>
+
+          <a
+            href={COMPANY_INFO.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex flex-1 flex-col justify-between rounded-[16px] bg-chip p-6 ring-1 ring-hairline transition-colors hover:bg-[#EAEFF0]"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium tracking-[0.12em] text-teal uppercase">
+                Lokasi Studio
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-ink-subtle transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-teal" />
+            </div>
+
+            <div class="mt-6">
+              <p class="text-[17px] font-medium tracking-[-0.015em] text-ink">
+                Cinunuk, Bandung
+              </p>
+              <p class="mt-1 text-[13px] leading-[19px] text-ink-muted">
+                Komplek Permata Biru Blok D2 · {COMPANY_INFO.hours}
+              </p>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
 

@@ -1,0 +1,274 @@
+---
+import { Sun, Users } from "lucide-react";
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar";
+import LeaderCards from "../components/LeaderCards.astro";
+import TeamDirectory from "../components/TeamDirectory";
+import ConsultationCta from "../components/ConsultationCta.astro";
+import Footer from "../components/Footer.astro";
+import { COMPANY_INFO } from "../data/homeData";
+---
+
+<Layout
+  title={`Tentang Kami — ${COMPANY_INFO.name} | Studio Arsitektur & Konstruksi Bandung`}
+  description="Design With Real Value sejak 2019 di Bandung — filosofi desain, metode kerja arsitektur perilaku & site reading, serta struktur tim multidisiplin CV RIM PROJECTS."
+  canonicalPath="/tentang"
+>
+  <Navbar client:load activeHref="/tentang" />
+
+  <main id="konten-utama">
+    <!-- Hero Banner (16:9 Studio Lounge Widescreen + Balanced Scrim) -->
+    <section class="relative w-full overflow-hidden bg-hero-deep">
+      <div class="relative pt-32 pb-36 sm:pt-36 sm:pb-40 lg:pt-[144px] lg:pb-[210px]">
+        <img
+          src="/about/hero-tentang.jpg"
+          alt="Ruang konsultasi dan galeri karya studio arsitektur CV RIM PROJECTS Bandung"
+          fetchpriority="high"
+          decoding="async"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center lg:object-bottom"
+        />
+
+        <!-- Top Navbar Legibility Scrim + Left-Weighted Editorial Gradient (+ Mobile Cushion) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 bg-[#142630]/35 sm:bg-transparent"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(20,38,48,0.68) 0%, rgba(20,38,48,0.22) 34%, rgba(228,230,231,0) 80%);"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0"
+          style="background: linear-gradient(90deg, rgba(20,38,48,0.82) 0%, rgba(22,42,52,0.62) 52%, rgba(22,42,52,0.24) 100%);"
+        ></div>
+
+        <!-- Bottom Canvas Mist Transition (#E4E6E7) -->
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-32 lg:h-[140px]"
+          style="background: linear-gradient(180deg, rgba(228,230,231,0) 0%, #E4E6E7 100%);"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div class="flex items-end justify-between gap-8">
+            <h1 class="animate-hero-line-1 max-w-[1020px] text-4xl leading-[1.08] font-light tracking-[-0.034em] text-white sm:text-6xl lg:text-[88px] lg:leading-[94px]">
+              Design With Real Value
+              <br />
+              Sejak 2019 di Bandung.
+            </h1>
+
+            <!-- Diagonal Deco Stripes -->
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 176 64"
+              class="animate-deco-drift hidden h-[60px] w-[166px] shrink-0 lg:block"
+              fill="none"
+            >
+              <path
+                d="M2 62L36 2M22 62L56 2M42 62L76 2M62 62L96 2M82 62L116 2M102 62L136 2M122 62L156 2M142 62L174 4"
+                stroke="rgba(255,255,255,0.6)"
+                stroke-width="1.4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <div class="animate-hero-meta mt-8 inline-flex items-center gap-3 rounded-full bg-ink/75 py-2.5 pr-5 pl-2.5 text-white backdrop-blur-md ring-1 ring-white/25">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-teal">
+              <Users className="h-4 w-4" />
+            </span>
+            <span class="text-xs font-normal tracking-tight text-white/95 sm:text-[14px]">
+              RIM PROJECTS · Studio Arsitektur, Sipil, Interior &amp; Konstruksi
+              Terintegrasi
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento — Filosofi Studio (#F3F4F5 Container Overlapping Mist Fade) -->
+    <section class="relative z-20 -mt-24 px-5 sm:-mt-28 sm:px-8 lg:-mt-[136px] lg:px-10">
+      <div
+        data-reveal
+        class="mx-auto max-w-[1280px] rounded-[30px] bg-[#F3F4F5] p-4 shadow-[0_24px_56px_rgba(28,30,29,0.14)]"
+      >
+        <!-- Top Row: Studio Narrative Left + 2 Feature Cards Right -->
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <div class="flex flex-col justify-between p-4 sm:p-6 lg:col-span-6">
+            <div>
+              <p class="text-[11px] font-medium tracking-[0.14em] text-ink-muted uppercase">
+                FILOSOFI &amp; METODE KERJA
+              </p>
+              <h2 class="mt-4 text-4xl leading-[1.08] font-light tracking-[-0.033em] text-ink sm:text-[54px] lg:text-[66px] lg:leading-[72px]">
+                Setiap ruang
+                <br />
+                punya cerita.
+              </h2>
+            </div>
+
+            <p class="mt-6 max-w-[540px] text-[15px] leading-[24px] text-ink-muted">
+              Didirikan sejak 2019 di Bandung, kami memadukan pemahaman
+              psikologis penghuni, konteks iklim &amp; tapak, serta disiplin
+              teknik sipil agar setiap bangunan nyaman dihuni dan bernilai
+              investasi tinggi.
+            </p>
+          </div>
+
+          <!-- Filosofi Card A -->
+          <article class="flex min-h-[260px] flex-col justify-between rounded-[22px] bg-surface p-6 lg:col-span-3 lg:min-h-[312px]">
+            <div>
+              <div class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#E7F0F0] text-teal">
+                <Users className="h-5 w-5" />
+              </div>
+              <h3 class="mt-5 text-[22px] leading-[27px] font-normal text-ink">
+                Arsitektur Perilaku
+                <br />
+                (Deep Interview)
+              </h3>
+            </div>
+            <p class="mt-6 text-[13px] leading-[20px] text-ink-muted">
+              Menggali kebiasaan, alur aktivitas &amp; gaya hidup seluruh
+              penghuni sebelum menggambar denah.
+            </p>
+          </article>
+
+          <!-- Filosofi Card B -->
+          <article class="flex min-h-[260px] flex-col justify-between rounded-[22px] bg-surface p-6 lg:col-span-3 lg:min-h-[312px]">
+            <div>
+              <div class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#E7F0F0] text-teal">
+                <Sun className="h-5 w-5" />
+              </div>
+              <h3 class="mt-5 text-[22px] leading-[27px] font-normal text-ink">
+                Kontekstual Tapak
+                <br />
+                (Site Reading)
+              </h3>
+            </div>
+            <p class="mt-6 text-[13px] leading-[20px] text-ink-muted">
+              Mengukur orientasi matahari, arah angin, kontur tanah, pencahayaan
+              &amp; bukaan alami.
+            </p>
+          </article>
+        </div>
+
+        <!-- Bottom Row: Wide 5 Pilar Card (9 cols) + Dark Regulasi Card (3 cols) -->
+        <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-12">
+          <article class="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#C9CED0] p-7 lg:col-span-9 lg:min-h-[310px]">
+            <img
+              src="/about/filosofi-5-pilar.jpg"
+              alt="Interior dapur kayu oak dengan island kisi vertikal, meja marmer, dan backsplash keramik karya CV RIM PROJECTS"
+              loading="lazy"
+              decoding="async"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[72%_center] sm:object-center"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0 bg-[#F3F4F5]/72 sm:bg-transparent"
+            ></div>
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0"
+              style="background: linear-gradient(90deg, rgba(243,244,245,0.96) 0%, rgba(243,244,245,0.78) 46%, rgba(243,244,245,0.06) 78%);"
+            ></div>
+
+            <div class="relative z-10">
+              <h3 class="text-2xl leading-[30px] font-normal text-ink sm:text-[26px]">
+                5 Pilar Keseimbangan
+                <br />
+                dalam Setiap Karya
+              </h3>
+            </div>
+            <p class="relative z-10 max-w-[340px] text-[14px] leading-[22px] text-[#3C4240]">
+              Menyelaraskan Fungsi Ruang, Estetika Fasad, Kekuatan Struktur
+              Sipil, Transparansi Anggaran RAB &amp; Ketepatan Waktu.
+            </p>
+          </article>
+
+          <article class="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-[22px] bg-[#4A5053] p-7 lg:col-span-3 lg:min-h-[310px]">
+            <img
+              src="/about/filosofi-regulasi.jpg"
+              alt="Detail konstruksi tangga, kolom struktur, dan taman batu interior CV RIM PROJECTS"
+              loading="lazy"
+              decoding="async"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(22,26,25,0.78) 0%, rgba(22,26,25,0.42) 48%, rgba(22,26,25,0.88) 100%);"
+            ></div>
+
+            <div class="relative z-10">
+              <h3 class="text-[24px] leading-[29px] font-normal text-white">
+                Standar Regulasi
+                <br />
+                &amp; PBG Resmi
+              </h3>
+            </div>
+            <p class="relative z-10 text-[13px] leading-[20px] text-white/92">
+              Dokumen DED, struktur &amp; MEP siap pengajuan izin PBG.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sec — Struktur & Tim Studio V2 -->
+    <section class="px-5 pt-8 pb-14 sm:px-8 lg:px-10 lg:pt-12 lg:pb-16">
+      <div class="mx-auto max-w-[1280px]">
+        <div
+          data-reveal
+          class="rounded-[20px] bg-surface p-7 shadow-[0_18px_48px_rgba(28,30,29,0.06)] sm:p-10 lg:p-14"
+        >
+          <!-- Top Split: Editorial Team Story Left + Founder/Co-Founder Poster Cards Right -->
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+            <div class="flex flex-col justify-between lg:col-span-5 lg:pr-3">
+              <div>
+                <p class="text-[13px] font-medium text-teal">
+                  Struktur &amp; tim studio
+                </p>
+                <h2 class="mt-3 text-3xl leading-[1.2] font-light tracking-[-0.032em] text-ink sm:text-[40px] lg:leading-[48px]">
+                  Satu tim multidisiplin,
+                  <br />
+                  dari konsep ke serah kunci.
+                </h2>
+                <p class="mt-5 text-[15px] leading-[25px] text-ink-muted">
+                  Seluruh tahap proyek ditangani langsung oleh tim internal kami
+                  mulai dari desain arsitektur, perhitungan struktur dan RAB,
+                  hingga pengawasan harian di lokasi.
+                </p>
+                <p class="mt-4 text-[15px] leading-[25px] text-ink-muted">
+                  Karena dikerjakan satu tim yang sama, gambar kerja
+                  diterjemahkan secara akurat di lapangan tanpa miskomunikasi
+                  vendor hingga serah kunci.
+                </p>
+              </div>
+
+              <div class="mt-4 rounded-[14px] border border-hairline bg-chip/80 p-5">
+                <p class="text-[13px] font-medium text-ink">
+                  Komunikasi Terpusat dalam Satu Grup Proyek
+                </p>
+                <p class="mt-1.5 text-[13px] leading-[20px] text-ink-muted">
+                  Anda dapat berdiskusi langsung dengan tim perencana dan
+                  pengawas lapangan kapan saja dari tahap survei hingga masa
+                  garansi pemeliharaan 90 hari.
+                </p>
+              </div>
+            </div>
+
+            <LeaderCards />
+          </div>
+
+          <!-- 7-Member Core Team Poster Directory (2 Leaders + 7 Staff = 9) -->
+          <TeamDirectory />
+        </div>
+      </div>
+    </section>
+
+    <ConsultationCta />
+  </main>
+
+  <Footer />
+</Layout>
