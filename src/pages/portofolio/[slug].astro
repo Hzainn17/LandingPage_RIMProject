@@ -129,6 +129,7 @@ const projectWaHref = buildWhatsAppUrl(
   title={`${project.title} — Portofolio ${COMPANY_INFO.name}`}
   description={project.description}
   canonicalPath={`/portofolio/${project.id}`}
+  ogImage={project.image}
 >
   <Navbar client:load activeHref="/portofolio" surface="light" />
 
