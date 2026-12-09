@@ -146,6 +146,9 @@ export default function ConsultationForm() {
     const url = buildWhatsAppUrl(composeWaMessage());
     setSubmittedWaUrl(url);
     setLiveStatus("Brief siap dikirim ke WhatsApp resmi CV RIM PROJECTS.");
+    (
+      window as Window & { gtag_report_conversion?: (url?: string) => boolean }
+    ).gtag_report_conversion?.();
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
