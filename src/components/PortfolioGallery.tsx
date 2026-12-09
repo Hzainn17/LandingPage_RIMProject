@@ -116,11 +116,10 @@ export default function PortfolioGallery() {
           </div>
         </div>
 
-        {/* Mode 1: Asymmetric Editorial Lookbook Grid */}
+        {/* Mode 1: Clean Editorial Lookbook Grid */}
         {viewMode === "galeri" ? (
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="mt-10 grid grid-cols-1 gap-x-7 gap-y-11 lg:grid-cols-12 lg:gap-y-14">
             {filteredItems.map((project, idx) => {
-              const isBuilt = project.category === "pembangunan";
               const colSpanClass = getEditorialColSpan(
                 idx,
                 filteredItems.length
@@ -133,14 +132,14 @@ export default function PortfolioGallery() {
               return (
                 <article
                   key={project.id}
-                  className={`group flex flex-col overflow-hidden rounded-[22px] bg-surface p-4 shadow-[0_18px_46px_rgba(28,30,29,0.05)] ring-1 ring-hairline transition-shadow duration-300 hover:shadow-[0_24px_60px_rgba(28,30,29,0.10)] sm:p-5 ${colSpanClass}`}
+                  className={`group flex flex-col ${colSpanClass}`}
                 >
                   <a
                     href={`/portofolio/${project.id}`}
                     className="flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal"
                   >
                     <div
-                      className={`relative w-full overflow-hidden rounded-[16px] bg-chip ${aspectClass}`}
+                      className={`relative w-full overflow-hidden rounded-[14px] bg-chip ${aspectClass}`}
                     >
                       <img
                         src={`${project.image}?wm=3`}
@@ -154,68 +153,30 @@ export default function PortfolioGallery() {
 
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-black/15 opacity-60 transition-opacity duration-300 group-hover:opacity-85"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                       />
-
-                      {/* Stage Distinction Badge */}
-                      <span
-                        className={`absolute top-3.5 left-3.5 inline-flex items-center rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur-md ${
-                          isBuilt
-                            ? "bg-ink/85 text-[#9AD0D4] ring-1 ring-white/15"
-                            : "bg-white/92 text-ink shadow-xs"
-                        }`}
-                      >
-                        {project.stageLabel}
-                      </span>
 
                       <span
                         aria-hidden="true"
-                        className="absolute right-3.5 bottom-3.5 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/92 text-ink opacity-90 shadow-sm transition-transform duration-300 group-hover:scale-105 group-hover:bg-teal group-hover:text-white"
+                        className="pointer-events-none absolute bottom-4 left-4 inline-flex translate-y-1 items-center gap-1.5 text-[12px] font-medium text-white opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
                       >
-                        <ArrowUpRight className="h-4 w-4" />
+                        <span>Lihat galeri</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
 
-                    <div className="mt-5 flex flex-1 flex-col justify-between px-1 pb-1">
-                      <div>
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                          <span className="font-medium text-teal">
-                            {project.scope}
-                          </span>
-                          <span className="text-ink-subtle tabular-nums">
-                            {project.area} · {project.year}
-                          </span>
-                        </div>
-
-                        <h2 className="mt-2 text-xl font-normal tracking-[-0.02em] text-ink transition-colors group-hover:text-teal sm:text-[24px]">
-                          {project.title}
-                        </h2>
-
-                        <p className="mt-0.5 text-[13px] font-medium text-ink-muted">
-                          {project.location}
-                        </p>
-
-                        <p className="mt-2.5 text-[13.5px] leading-[21px] text-ink-muted">
-                          {project.description}
-                        </p>
-                      </div>
-
-                      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-hairline pt-3.5">
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.highlights.map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-[6px] bg-chip px-2.5 py-1 text-[11.5px] text-ink"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        <span className="text-[12px] font-medium text-teal">
-                          Buka galeri →
-                        </span>
-                      </div>
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <h2 className="text-[19px] leading-snug font-normal tracking-[-0.02em] text-ink transition-colors group-hover:text-teal sm:text-[21px]">
+                        {project.title}
+                      </h2>
+                      <span className="shrink-0 text-[12px] font-medium text-teal">
+                        {project.stageLabel}
+                      </span>
                     </div>
+
+                    <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
+                      {project.location} · {project.area} · {project.year}
+                    </p>
                   </a>
                 </article>
               );
