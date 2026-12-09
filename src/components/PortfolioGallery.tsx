@@ -18,10 +18,13 @@ export default function PortfolioGallery() {
       : PORTFOLIO_ITEMS.filter((item) => item.disciplineFilter === activeFilter);
 
   const getEditorialColSpan = (idx: number, total: number): string => {
-    if (total !== 6) return "lg:col-span-6";
-    // Asymmetric Swiss Lookbook rhythm: 7+5, 5+7, 6+6
-    if (idx === 0 || idx === 3) return "lg:col-span-7";
-    if (idx === 1 || idx === 2) return "lg:col-span-5";
+    if (total === 6) {
+      // Asymmetric Swiss Lookbook rhythm: 7+5, 5+7, 6+6
+      if (idx === 0 || idx === 3) return "lg:col-span-7";
+      if (idx === 1 || idx === 2) return "lg:col-span-5";
+      return "lg:col-span-6";
+    }
+    if (total % 2 === 1 && idx === total - 1) return "lg:col-span-12";
     return "lg:col-span-6";
   };
 
@@ -31,6 +34,9 @@ export default function PortfolioGallery() {
     }
     if (total === 6 && (idx === 1 || idx === 2)) {
       return "aspect-[4/3] lg:aspect-[11/10]";
+    }
+    if (total > 1 && total % 2 === 1 && idx === total - 1) {
+      return "aspect-[4/3] lg:aspect-[16/8]";
     }
     return "aspect-[4/3]";
   };
@@ -142,7 +148,7 @@ export default function PortfolioGallery() {
                       className={`relative w-full overflow-hidden rounded-[14px] bg-chip ${aspectClass}`}
                     >
                       <img
-                        src={`${project.image}?wm=3`}
+                        src={`${project.image}?wm=10`}
                         alt={project.alt}
                         draggable={false}
                         onContextMenu={(e) => e.preventDefault()}
@@ -200,7 +206,7 @@ export default function PortfolioGallery() {
                         </span>
                         <div className="h-14 w-20 shrink-0 overflow-hidden rounded-[8px] bg-chip">
                           <img
-                            src={`${project.image}?wm=3`}
+                            src={`${project.image}?wm=10`}
                             alt=""
                             aria-hidden="true"
                             draggable={false}

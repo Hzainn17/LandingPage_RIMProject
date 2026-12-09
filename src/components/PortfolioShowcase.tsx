@@ -6,12 +6,18 @@ import {
   type FeaturedProject,
 } from "../data/homeData";
 
+const HOMEPAGE_CONSTRUCTION_IDS = [
+  "rumah-skandinavia-ujungberung",
+  "interior-ruang-keluarga",
+  "m-a-house-renovasi",
+] as const;
+
 const PLANNING_PROJECTS = FEATURED_PROJECTS.filter(
   (p) => p.category === "perencanaan"
-);
-const CONSTRUCTION_PROJECTS = FEATURED_PROJECTS.filter(
-  (p) => p.category === "pembangunan"
-);
+).slice(0, 3);
+const CONSTRUCTION_PROJECTS = HOMEPAGE_CONSTRUCTION_IDS.map((id) =>
+  FEATURED_PROJECTS.find((p) => p.id === id)
+).filter((p): p is FeaturedProject => Boolean(p));
 
 const PROJECT_ROWS = [
   {
@@ -141,7 +147,7 @@ export default function PortfolioShowcase() {
                       >
                         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] bg-rule/50">
                           <img
-                            src={`${project.image}?wm=3`}
+                            src={`${project.image}?wm=10`}
                             alt={project.alt}
                             draggable={false}
                             onContextMenu={(e) => e.preventDefault()}
@@ -204,7 +210,7 @@ export default function PortfolioShowcase() {
           <div>
             <div className="relative aspect-[16/10] w-full bg-hero-deep">
               <img
-                src={`${selectedProject.image}?wm=3`}
+                src={`${selectedProject.image}?wm=10`}
                 alt={selectedProject.alt}
                 draggable={false}
                 onContextMenu={(e) => e.preventDefault()}

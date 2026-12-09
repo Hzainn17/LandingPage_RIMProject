@@ -261,15 +261,41 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     id: "interior-ruang-keluarga",
     category: "pembangunan",
-    title: "M House - Interior Design & Build",
-    location: "Kota Bandung",
+    title: "Try House - Design & Build",
+    location: "Summarecon Bandung",
     description:
-      "Pengerjaan interior ruang keluarga berkonsep hangat — panel semen ekspos, kisi kayu oak, kabinet melayang custom, hingga bukaan pintu geser teras.",
-    area: "54 m²",
-    year: "2025",
+      "Pembangunan dan penataan interior hunian modern di Summarecon Bandung — area terbuka dengan void skylight, partisi roster beton, pintu kaca geser, hingga dapur terintegrasi.",
+    area: "145 m²",
+    year: "2026",
     scope: "Desain & Bangun",
     image: "/portfolio/pembangunan/interior-ruang-keluarga/cover.jpg",
-    alt: "Hasil Pembangunan Interior Ruang Keluarga Modern karya CV RIM PROJECTS",
+    alt: "Hasil Pembangunan Try House - Design & Build di Summarecon Bandung oleh CV RIM PROJECTS",
+  },
+  {
+    id: "m-a-house-renovasi",
+    category: "pembangunan",
+    title: "M & A House - Renovasi",
+    location: "Kota Bandung",
+    description:
+      "Renovasi menyeluruh fasad klasik-modern, penataan ruang keluarga berpanel kisi kayu LED, dapur terintegrasi, hingga area servis beratap skylight.",
+    area: "135 m²",
+    year: "2026",
+    scope: "Renovasi & Interior",
+    image: "/portfolio/pembangunan/m-a-house-renovasi/cover.jpg",
+    alt: "Hasil Renovasi M & A House di Bandung oleh CV RIM PROJECTS",
+  },
+  {
+    id: "n-house-design-build",
+    category: "pembangunan",
+    title: "N House - Design & Build",
+    location: "Kota Bandung",
+    description:
+      "Pembangunan hunian compact berkarakter hangat — gerbang lipat mesh sage, jendela bulat, atap clerestory pencahayaan alami, serta area mezzanine lantai 2.",
+    area: "110 m²",
+    year: "2026",
+    scope: "Desain & Bangun",
+    image: "/portfolio/pembangunan/n-house/cover.jpg",
+    alt: "Hasil Pembangunan N House - Design & Build di Bandung oleh CV RIM PROJECTS",
   },
 ];
 
